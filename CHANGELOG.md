@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.0 (2026-12-03)
+- **Blocks is the home page and shows only blocks**: a gallery of block thumbnails, with categories in the sidebar and style and search filters. Clicking a block opens its full, live preview with the copy actions, the Interactive / Static switch, preview widths and previous/next.
+- **Templates** now shows "Coming soon". Template pages, Copy full page and the sections dropdown are removed; the `page` lists in `meta.json` are kept for when it returns.
+
 ## v2.0.1 (2026-12-03)
 - A template's full page is now a composed page (navigation, hero, sections, footer) listed in `page` in its `meta.json`, not every block in the template. The preview, **Copy full page** and **Edit in Page builder** use exactly those sections. Extra blocks stay in the dropdown under "More blocks in this template" and on the Blocks page.
 - Fixed script paths on Windows and in folders with spaces.

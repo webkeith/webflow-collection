@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { ClipboardPasteIcon, CopyIcon } from 'lucide-react';
 import { PageHeader } from '@/components/app-shell';
-import { previewSrc } from '@/components/block-card';
+import { previewSrc } from '@/components/preview';
 import { ModeToggle, Preview } from '@/components/preview';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ export function PageBuilder() {
         <details className="mt-2">
           <summary className="w-fit font-medium text-accent-foreground">How it works</summary>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
-            <li>In Templates or Blocks, select a block and press Ctrl/Cmd + C, or use <strong>Add to page</strong>.</li>
+            <li>In Blocks, open a block and press Ctrl/Cmd + C, or use <strong>Add to page</strong>.</li>
             <li>Here, press Ctrl/Cmd + V. The block lands after the selected one, or at the end.</li>
             <li>Reorder, duplicate or switch each block between interactive and static.</li>
             <li><strong>Copy page to Webflow</strong> and paste in the Designer.</li>
@@ -39,7 +39,7 @@ export function PageBuilder() {
       <div className="px-5 pb-16 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <p className="text-sm text-muted-foreground" aria-live="polite" data-clip-status>
-            {clip ? <>On the clipboard: <strong className="font-semibold text-foreground">{clip.name}</strong>{clip.tpl ? `, ${clip.tpl}` : ''}, {modeLabel(clip.mode)}</> : 'Nothing copied yet. Select a block in the library and copy it.'}
+            {clip ? <>On the clipboard: <strong className="font-semibold text-foreground">{clip.name}</strong>{clip.tpl ? `, ${clip.tpl}` : ''}, {modeLabel(clip.mode)}</> : 'Nothing copied yet. Open a block and copy it.'}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Button onClick={pasteClip}><ClipboardPasteIcon />Paste block</Button>
@@ -91,7 +91,7 @@ export function PageBuilder() {
         {!page.length && (
           <div className="mt-8 rounded-xl border border-dashed px-6 py-14 text-center" data-page-empty>
             <p className="font-medium">No blocks yet</p>
-            <p className="mt-1 text-sm text-muted-foreground">Copy a block, then press Ctrl/Cmd + V here. Or start from a full <Link href="/" className="font-medium text-accent-foreground underline underline-offset-4">template</Link>.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Copy a block in <Link href="/" className="font-medium text-accent-foreground underline underline-offset-4">Blocks</Link>, then press Ctrl/Cmd + V here.</p>
           </div>
         )}
       </div>

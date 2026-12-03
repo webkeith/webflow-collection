@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Template, buildBlock, buildGlobal, type BuiltBlock } from '../engine/webflow';
-import type { BlockMeta, Registry, TemplateMeta } from '../engine/types';
+import type { BlockMeta, Registry } from '../engine/types';
 import type { BlockInfo, ImageInfo, LibraryIndex, TemplateInfo } from '../lib/types';
 import { buildTests } from './paste-tests';
 
@@ -35,15 +35,6 @@ function previewDoc(tpl: Template, body: string, navScript: boolean, spacer: boo
     + (spacer ? '<div style="height:22rem"></div>' : '') + (navScript ? tpl.navScript : '') + '</body></html>';
 }
 
-const PAGE_ORDER = ['Navbar', 'Hero Header', 'Logo List', 'Feature', 'How It Works', 'Layout', 'Stats', 'Gallery', 'Menu', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Events', 'Contact', 'CTA', 'Footer'];
-const PAGE_LIMIT: Record<string, number> = { Feature: 2, Layout: 2 };
-
-/** The blocks that make up a template's full page: "page" in meta.json, or one block per category in a typical page order. */
-function pageKeys(meta: TemplateMeta): string[] {
-  if (meta.page?.length) return meta.page;
-  return PAGE_ORDER.flatMap((c) => meta.blocks.filter((b) => b.category === c).slice(0, PAGE_LIMIT[c] ?? 1).map((b) => b.key));
-}
-
 function includes(meta: BlockMeta, r: BuiltBlock): string {
   const parts: string[] = [];
   if (r.ixDocs.length) parts.push('Webflow interactions');
@@ -63,7 +54,6 @@ for (const slug of TEMPLATE_ORDER) {
     nav: false, global: true, nodes: g.payload.nodes.length, styles: g.payload.styles.length, triggers: 0,
     classes: g.payload.styles.filter((s) => !s.comb).map((s) => s.name).sort(), ixDocs: [], unsupported: [], includes: '' });
   const ids: string[] = [];
-  const built = new Map<string, { meta: BlockMeta; html: string; htmlStatic: string }>();
   for (const meta of tpl.meta.blocks) {
     const r = buildBlock(tpl, meta);
     const id = `${slug}-${meta.key}`;
@@ -75,18 +65,8 @@ for (const slug of TEMPLATE_ORDER) {
       nodes: p.nodes.length, styles: p.styles.length, triggers: p.ix2.events.length, classes: [...new Set(p.styles.filter((s) => !s.comb).map((s) => s.name))].sort(),
       ixDocs: r.ixDocs, unsupported: r.ixUnsupported, includes: includes(meta, r) });
     ids.push(id);
-    built.set(meta.key, { meta, html: r.html, htmlStatic: r.htmlStatic });
   }
-  const page = pageKeys(tpl.meta).map((k) => {
-    const b = built.get(k);
-    if (!b) throw new Error(`${slug}: "page" in meta.json lists "${k}", which is not a block key`);
-    return b;
-  });
-  const hasNav = page.some((b) => b.meta.nav), hasFooter = page.some((b) => b.meta.category === 'Footer');
-  write(`preview/full/${slug}.html`, previewDoc(tpl, page.map((b) => b.html).join(''), hasNav, false));
-  write(`preview/full/${slug}.static.html`, previewDoc(tpl, page.map((b) => b.htmlStatic).join(''), false, false));
-  templates.push({ slug, name: tpl.meta.name, source: tpl.meta.source ?? '', fontNames: tpl.meta.font_names ?? '', kind: hasNav && hasFooter ? 'Complete page' : 'Section set',
-    missing: [...(hasNav ? [] : ['navbar']), ...(hasFooter ? [] : ['footer'])], globalId, blockIds: ids, pageIds: page.map((b) => `${slug}-${b.meta.key}`) });
+  templates.push({ slug, name: tpl.meta.name, source: tpl.meta.source ?? '', fontNames: tpl.meta.font_names ?? '', globalId, blockIds: ids });
 }
 
 const tests = buildTests();

@@ -5,7 +5,7 @@ The repository is a Next.js app, so Vercel needs no build settings.
 ## New project
 
 1. Push the repository to GitHub.
-2. On vercel.com choose **Add New > Project** and import `webkeith/Webflow-Templates`.
+2. On vercel.com choose **Add New > Project** and import `webkeith/webflow-collection`.
    - If the repository is not listed, click **Adjust GitHub App Permissions** and give the Vercel app access to it.
 3. Leave everything as detected: Framework **Next.js**, root directory `./`, no environment variables.
 4. Click **Deploy**.

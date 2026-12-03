@@ -8,7 +8,6 @@ export interface State {
   hydrated: boolean;
   urls: Record<string, string>;
   modes: Record<string, 'static'>;
-  fullModes: Record<string, 'static'>;
   calib: Calibration | null;
   page: PageItem[];
   pageSel: string | null;
@@ -17,8 +16,8 @@ export interface State {
   selected: string | null;
 }
 
-const KEYS = { urls: 'blocklib:image-urls', modes: 'blocklib:modes', fullModes: 'blocklib:full-modes', calib: 'blocklib:ix-calibration', page: 'blocklib:page' } as const;
-const initial: State = { hydrated: false, urls: {}, modes: {}, fullModes: {}, calib: null, page: [], pageSel: null, pageNotes: [], clip: null, selected: null };
+const KEYS = { urls: 'blocklib:image-urls', modes: 'blocklib:modes', calib: 'blocklib:ix-calibration', page: 'blocklib:page' } as const;
+const initial: State = { hydrated: false, urls: {}, modes: {}, calib: null, page: [], pageSel: null, pageNotes: [], clip: null, selected: null };
 let state = initial;
 const listeners = new Set<() => void>();
 
@@ -42,7 +41,7 @@ function read<T>(k: string, fallback: T): T {
 export function hydrate() {
   if (state.hydrated) return;
   const page = read<PageItem[]>(KEYS.page, []);
-  state = { ...state, hydrated: true, urls: read(KEYS.urls, {}), modes: read(KEYS.modes, {}), fullModes: read(KEYS.fullModes, {}), calib: read(KEYS.calib, null),
+  state = { ...state, hydrated: true, urls: read(KEYS.urls, {}), modes: read(KEYS.modes, {}), calib: read(KEYS.calib, null),
     page: (Array.isArray(page) ? page : []).filter((it) => it && it.uid && it.data && it.data.payload && it.report).map((it) => ({ ...it, mode: it.mode === 'static' ? 'static' : 'interactive' })) };
   listeners.forEach((l) => l());
 }
@@ -66,4 +65,3 @@ export function loadBlock(id: string): Promise<BlockData> {
   return p;
 }
 export const modeOf = (s: State, id: string): Mode => (s.modes[id] === 'static' ? 'static' : 'interactive');
-export const fullModeOf = (s: State, slug: string): Mode => (s.fullModes[slug] === 'static' ? 'static' : 'interactive');

@@ -6,6 +6,7 @@ import type { Mode } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 export type Viewport = 'desktop' | 'tablet' | 'mobile';
+export const previewSrc = (id: string, mode: Mode) => `/preview/${id}${mode === 'static' ? '.static' : ''}.html`;
 const WIDTHS: Record<Viewport, number> = { desktop: 1440, tablet: 820, mobile: 390 };
 const HEIGHTS: Record<Viewport, number> = { desktop: 900, tablet: 1024, mobile: 760 };
 

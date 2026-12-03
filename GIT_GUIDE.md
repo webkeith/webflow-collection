@@ -7,7 +7,7 @@ Sources only: `app/`, `components/`, `lib/`, `engine/`, `scripts/`, `templates/`
 ## Daily workflow
 
 ```
-cd "C:\Users\Z\Projects\block-library"
+cd "C:\Users\Z\Projects\Webflow Block"
 git rev-parse --show-toplevel      # must print this project folder
 git pull --ff-only origin main
 npm run build                      # confirm it builds
