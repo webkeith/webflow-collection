@@ -8,7 +8,7 @@ export default function TemplatesPage() {
   return (
     <>
       <PageHeader title="Templates" meta={`${library.templates.length} templates, ${library.blocks.filter((b) => !b.global).length} sections`}>
-        <p>Open a template to copy it as a complete page, or pick single sections from its dropdown. Every block follows Finsweet Client-First naming and pastes into the Webflow Designer.</p>
+        <p>Each template is one page, from navigation to footer, that you copy in a single paste. Its sections are also available one by one from the dropdown. Every block follows Finsweet Client-First naming and pastes into the Webflow Designer.</p>
       </PageHeader>
       <ul className="grid gap-x-6 gap-y-10 px-5 pb-16 sm:grid-cols-2 sm:px-8 lg:px-10 2xl:grid-cols-3">
         {library.templates.map((t) => (
@@ -20,7 +20,7 @@ export default function TemplatesPage() {
               <div className="mt-3 flex items-start justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-semibold">{t.name}</h2>
-                  <p className="mt-0.5 text-sm text-muted-foreground">{t.blockIds.length} sections. {t.fontNames.replace(/\s*\(.*\)/, '')}.</p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{t.pageIds.length}-section page{t.blockIds.length > t.pageIds.length ? `, ${t.blockIds.length} blocks` : ''}. {t.fontNames.replace(/\s*\(.*\)/, '')}.</p>
                 </div>
                 <Badge variant={t.kind === 'Complete page' ? 'accent' : 'outline'} className="mt-1">{t.kind}</Badge>
               </div>

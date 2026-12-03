@@ -4,6 +4,14 @@
   "source": "New section patterns from sacaa.cc pages /, /about/ and /events/ (structure only; placeholder copy, original colours, library images). Other sections reuse existing library blocks.",
   "fonts": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap",
   "font_names": "Figtree (400, 500, 600, 700, 800)",
+  "page": [
+    "navbar5",
+    "header12",
+    "layout18",
+    "feature18",
+    "event1",
+    "footer5"
+  ],
   "blocks": [
     {
       "key": "navbar5",

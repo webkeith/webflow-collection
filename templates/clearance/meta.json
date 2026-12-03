@@ -4,6 +4,22 @@
   "source": "Clearance template: section patterns analysed across the full 3rddegreescreening.com site (structure only; placeholder copy and library images)",
   "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
   "font_names": "Inter (400, 500, 600, 700)",
+  "page": [
+    "navbar1",
+    "header1",
+    "logo1",
+    "feature1",
+    "process1",
+    "layout1",
+    "feature2",
+    "stats1",
+    "testimonial1",
+    "pricing1",
+    "faq1",
+    "blog1",
+    "cta1",
+    "footer1"
+  ],
   "blocks": [
     {
       "key": "navbar1",

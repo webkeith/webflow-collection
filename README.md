@@ -26,7 +26,7 @@ Open http://localhost:3000. `npm run dev` first builds the library data from `te
 
 ## Using the app
 
-- **Templates**: one page per template. The preview shows the full page; **Copy full page** copies every section in order as one paste. The dropdown in the toolbar switches to a single section, with its own **Copy to Webflow**, **Add to page**, **Copy HTML** and **Download JSON**. The arrows step through sections. Templates labelled "Section set" hold only new section patterns and have no navbar or footer of their own.
+- **Templates**: one page per template. The preview shows the composed page (navigation, hero, sections, footer) listed in `page` in the template's `meta.json`; **Copy full page** copies exactly those sections as one paste. Extra blocks that are not part of the page stay available in the dropdown and on the Blocks page. The dropdown in the toolbar switches to a single section, with its own **Copy to Webflow**, **Add to page**, **Copy HTML** and **Download JSON**. The arrows step through sections. Templates labelled "Section set" hold only new section patterns and have no navbar or footer of their own.
 - **Blocks**: every section from every template, filtered by template, category or search.
 - **Page builder**: paste blocks (Ctrl/Cmd + V), reorder, duplicate, switch each between interactive and static, then **Copy page to Webflow**. Every paste gets new element and interaction ids. Pages are saved in the browser and can be downloaded and imported as JSON.
 - **Images**: paste the Webflow asset URL for each image so copied blocks point at your hosted files.
@@ -67,7 +67,7 @@ images/ + images.json Placeholder images and their registry
 
 Each template is plain files: edit `templates/<slug>/index.html` and `style.css`, and list blocks in `meta.json` (`key`, `selector`, `name`, `category`, `desc`, optional `ix`, `behaviors`, `static`, `nav`). Run `npm run library` and refresh.
 
-- A block appears on its template page, in the dropdown and in Blocks as soon as it is in `meta.json`.
+- A block appears in the dropdown and in Blocks as soon as it is in `meta.json`. Add its key to the `page` list to make it part of the template's full page; the order of `page` is the order on the page.
 - `ix` entries generate classic Webflow interactions: `hover`, `hover-zoom`, `click`, `scroll-into-view`.
 - `behaviors` adds scripts, for example `{"type": "marquee", "host": ".x_marquee", "track": ".x_track"}`. Accordion behaviour is added automatically to blocks with a `click` interaction.
 - `static` tunes the static version: `{"remove": ["class"], "css": ["& .class { ... }"]}` (`&` is the block root).

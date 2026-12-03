@@ -4,6 +4,21 @@
   "source": "Section patterns analysed from angelmedflight.com (structure only; placeholder copy, original colours, library images)",
   "fonts": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
   "font_names": "Manrope (400, 500, 600, 700, 800)",
+  "page": [
+    "navbar2",
+    "header5",
+    "logo3",
+    "feature9",
+    "process4",
+    "layout4",
+    "stats3",
+    "feature10",
+    "testimonial3",
+    "faq4",
+    "blog4",
+    "cta2",
+    "footer2"
+  ],
   "blocks": [
     {
       "key": "navbar2",

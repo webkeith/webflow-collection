@@ -4,6 +4,14 @@
   "source": "New section patterns from six vatostacosforever.com pages: /, /about-us, /services, /blog, /hayward and /sacramento (structure only; placeholder copy, original colours, library images). Logo marquee, reviews, service rows, video, closing CTA and footer reuse existing library blocks.",
   "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap",
   "font_names": "Rubik (400, 500, 600, 700, 800)",
+  "page": [
+    "navbar7",
+    "header14",
+    "layout19",
+    "gallery1",
+    "menu1",
+    "gallery2"
+  ],
   "blocks": [
     {
       "key": "navbar7",

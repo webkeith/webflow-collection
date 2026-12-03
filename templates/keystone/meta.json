@@ -4,6 +4,17 @@
   "source": "Section patterns analysed from ascendlending.net pages / and /loan-officer-directory (structure only; placeholder copy, original colours, library images). Cookie consent: reuse consent1 from Linehaul.",
   "fonts": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
   "font_names": "Plus Jakarta Sans (400, 500, 600, 700, 800)",
+  "page": [
+    "navbar4",
+    "header9",
+    "layout14",
+    "feature12",
+    "feature13",
+    "testimonial4",
+    "cta4",
+    "blog6",
+    "footer4"
+  ],
   "blocks": [
     {
       "key": "navbar4",

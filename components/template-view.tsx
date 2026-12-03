@@ -9,20 +9,20 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { addToPage, copyBlock, copyFullPage, copyHtml, downloadJson, openFullInPage, preloadFull, setFullMode, setMode } from '@/lib/actions';
-import { blockById, library, templateBySlug } from '@/lib/library';
+import { blockById, templateBySlug } from '@/lib/library';
 import { fullModeOf, loadBlock, modeOf, setState, useStore } from '@/lib/store';
 
 export function TemplateView({ slug }: { slug: string }) {
   const tpl = templateBySlug.get(slug)!;
   const router = useRouter(), pathname = usePathname(), params = useSearchParams();
-  const blocks = useMemo(() => tpl.blockIds.map((id) => blockById.get(id)!), [tpl]);
-  const current = blocks.find((b) => b.key === params.get('block')) ?? null;
+  const blocks = useMemo(() => tpl.pageIds.map((id) => blockById.get(id)!), [tpl]);
+  const extra = useMemo(() => tpl.blockIds.filter((id) => !tpl.pageIds.includes(id)).map((id) => blockById.get(id)!), [tpl]);
+  const current = [...blocks, ...extra].find((b) => b.key === params.get('block')) ?? null;
   const [viewport, setViewport] = useState<Viewport>('desktop');
   const [ready, setReady] = useState(false);
   const fullMode = useStore((s) => fullModeOf(s, slug));
   const blockMode = useStore((s) => (current ? modeOf(s, current.id) : 'interactive'));
   const mode = current ? blockMode : fullMode;
-  const groups = useMemo(() => library.categories.map((c) => [c, blocks.filter((b) => b.category === c)] as const).filter(([, list]) => list.length), [blocks]);
   const index = current ? blocks.indexOf(current) : -1;
 
   const show = (key: string) => router.replace(key === 'full' ? pathname : `${pathname}?block=${key}`, { scroll: false });
@@ -38,7 +38,7 @@ export function TemplateView({ slug }: { slug: string }) {
           <Badge variant={tpl.kind === 'Complete page' ? 'accent' : 'outline'}>{tpl.kind}</Badge>
         </div>
         <p className="mt-2 max-w-3xl text-[0.9375rem] leading-relaxed text-muted-foreground">
-          {tpl.blockIds.length} sections. Fonts: {tpl.fontNames}.
+          A {tpl.pageIds.length}-section page{extra.length ? `, plus ${extra.length} more blocks` : ''}. Fonts: {tpl.fontNames}.
           {tpl.missing.length > 0 && ` No ${tpl.missing.join(' or ')} of its own: add one from another template.`}
         </p>
       </div>
@@ -49,17 +49,22 @@ export function TemplateView({ slug }: { slug: string }) {
             <Select value={current?.key ?? 'full'} onValueChange={show}>
               <SelectTrigger className="w-[min(19rem,70vw)]" aria-label="Show the full page or one section"><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="full">Full page ({tpl.blockIds.length} sections)</SelectItem>
-                {groups.map(([cat, list]) => (
-                  <SelectGroup key={cat}>
+                <SelectItem value="full">Full page ({tpl.pageIds.length} sections)</SelectItem>
+                <SelectGroup>
+                  <SelectSeparator />
+                  <SelectLabel>Sections in this page</SelectLabel>
+                  {blocks.map((b) => <SelectItem key={b.key} value={b.key}>{b.name}</SelectItem>)}
+                </SelectGroup>
+                {extra.length > 0 && (
+                  <SelectGroup>
                     <SelectSeparator />
-                    <SelectLabel>{cat}</SelectLabel>
-                    {list.map((b) => <SelectItem key={b.key} value={b.key}>{b.name}</SelectItem>)}
+                    <SelectLabel>More blocks in this template</SelectLabel>
+                    {extra.map((b) => <SelectItem key={b.key} value={b.key}>{b.name}</SelectItem>)}
                   </SelectGroup>
-                ))}
+                )}
               </SelectContent>
             </Select>
-            <Button variant="ghost" size="icon" aria-label="Previous section" disabled={index <= 0} onClick={() => show(index === 0 ? 'full' : blocks[index - 1].key)}><ChevronLeftIcon /></Button>
+            <Button variant="ghost" size="icon" aria-label="Previous section" disabled={index < 0} onClick={() => show(index === 0 ? 'full' : blocks[index - 1].key)}><ChevronLeftIcon /></Button>
             <Button variant="ghost" size="icon" aria-label="Next section" disabled={index >= blocks.length - 1} onClick={() => show(blocks[index + 1].key)}><ChevronRightIcon /></Button>
           </div>
           <ModeToggle value={mode} onChange={(m) => (current ? setMode(current.id, m) : setFullMode(slug, m))} />
@@ -92,7 +97,7 @@ export function TemplateView({ slug }: { slug: string }) {
       <div className="px-5 py-8 sm:px-8 lg:px-10">
         {current ? (
           <div className="max-w-3xl">
-            <p className="text-[0.8125rem] text-muted-foreground">{current.category}, section {index + 1} of {blocks.length}</p>
+            <p className="text-[0.8125rem] text-muted-foreground">{current.category}, {index >= 0 ? `section ${index + 1} of ${blocks.length} in the page` : 'extra block, not part of the full page'}</p>
             <h2 className="mt-1 text-xl font-semibold">{current.name}</h2>
             <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{current.desc}</p>
             <p className="mt-2 text-sm text-muted-foreground">{mode === 'static' ? 'Static: no scripts, interactions or motion.' : `${current.includes}.`}</p>
@@ -101,7 +106,7 @@ export function TemplateView({ slug }: { slug: string }) {
         ) : (
           <>
             <h2 className="text-xl font-semibold">Sections in page order</h2>
-            <p className="mt-1 max-w-3xl text-[0.9375rem] leading-relaxed text-muted-foreground">Paste Global styles first, once per project, then the full page. Scroll inside the preview to see every section, or open one below to copy it on its own.</p>
+            <p className="mt-1 max-w-3xl text-[0.9375rem] leading-relaxed text-muted-foreground">The preview and <strong className="font-semibold text-foreground">Copy full page</strong> contain exactly these sections. Paste Global styles first, once per project, then the full page.</p>
             <ol className="mt-5 grid grid-cols-1 gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
               {blocks.map((b, i) => (
                 <li key={b.id} className="min-w-0 border-b">
@@ -113,6 +118,7 @@ export function TemplateView({ slug }: { slug: string }) {
                 </li>
               ))}
             </ol>
+            {extra.length > 0 && <p className="mt-5 text-sm text-muted-foreground">{extra.length} more blocks in this template are not part of the page. Find them in the dropdown above, or <Link href={`/blocks?template=${slug}`} className="font-medium text-accent-foreground underline underline-offset-4">browse all {tpl.blockIds.length} blocks</Link>.</p>}
             {tpl.source && <p className="mt-6 max-w-3xl text-sm text-muted-foreground">{tpl.source}</p>}
           </>
         )}

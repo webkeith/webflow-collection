@@ -4,6 +4,19 @@
   "source": "Section structure from an earlier client homepage redesign; all copy and images replaced with placeholders and library images",
   "fonts": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap",
   "font_names": "Fraunces (600) and Work Sans (400, 500, 600, italic)",
+  "page": [
+    "navbar",
+    "hero",
+    "paths",
+    "topics",
+    "spotlight",
+    "cards",
+    "interlude",
+    "statement",
+    "blog",
+    "cta",
+    "footer"
+  ],
   "blocks": [
     {
       "key": "navbar",

@@ -4,6 +4,16 @@
   "source": "Section patterns analysed from chartertransport.com pages /, /coast-to-coast and /services-areas (structure only; placeholder copy, original colours, library images)",
   "fonts": "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap",
   "font_names": "Archivo (400, 500, 600, 700, 800)",
+  "page": [
+    "navbar3",
+    "header7",
+    "feature11",
+    "layout10",
+    "layout11",
+    "layout12",
+    "faq5",
+    "footer3"
+  ],
   "blocks": [
     {
       "key": "navbar3",

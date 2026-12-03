@@ -4,6 +4,13 @@
   "source": "Product landing page with a scroll-driven Three.js hero (original design; placeholder copy and a clearly labelled placeholder 3D model)",
   "fonts": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap",
   "font_names": "Bricolage Grotesque (400, 500, 600, 700, 800)",
+  "page": [
+    "navbar6",
+    "product1",
+    "feature19",
+    "cta5",
+    "footer6"
+  ],
   "blocks": [
     {
       "key": "navbar6",

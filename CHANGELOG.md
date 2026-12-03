@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.1 (2026-12-03)
+- A template's full page is now a composed page (navigation, hero, sections, footer) listed in `page` in its `meta.json`, not every block in the template. The preview, **Copy full page** and **Edit in Page builder** use exactly those sections. Extra blocks stay in the dropdown under "More blocks in this template" and on the Blocks page.
+- Fixed script paths on Windows and in folders with spaces.
+
 ## v2.0.0 (2026-12-03)
 - **Rebuilt as a Next.js app** (App Router, static export) with Tailwind CSS and shadcn/ui. Python, `build.py`, `requirements.txt` and the single-file dashboard are gone; setup is `npm install` and `npm run dev`.
 - **Engine ported to TypeScript** (`engine/webflow.ts`, `engine/images.ts`). Checked against the Python engine before it was removed: all 732 comparisons matched (every block in both versions, preview HTML, global styles, paste tests).

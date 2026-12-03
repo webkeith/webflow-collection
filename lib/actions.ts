@@ -128,17 +128,17 @@ export async function addToPage(id: string) {
 async function fullItems(slug: string): Promise<PageItem[]> {
   const tpl = templateBySlug.get(slug)!;
   const mode = fullModeOf(getState(), slug);
-  const data = await Promise.all(tpl.blockIds.map(loadBlock));
+  const data = await Promise.all(tpl.pageIds.map(loadBlock));
   const used = usedIds(getState().page);
-  return tpl.blockIds.map((id, i) => {
+  return tpl.pageIds.map((id, i) => {
     const made = instantiate(sourceText(data[i], mode), used);
     for (const e of made.data.payload.ix2.events) used[e.id] = true;
     for (const a of made.data.payload.ix2.actionLists) used[a.id] = true;
     return { uid: uuid(), src: id, name: blockById.get(id)!.name, tpl: tpl.name, mode, data: made.data, report: made.report };
   });
 }
-export const fullReady = (slug: string) => templateBySlug.get(slug)!.blockIds.every((id) => peekBlock(id));
-export const preloadFull = (slug: string) => Promise.all(templateBySlug.get(slug)!.blockIds.map(loadBlock));
+export const fullReady = (slug: string) => templateBySlug.get(slug)!.pageIds.every((id) => peekBlock(id));
+export const preloadFull = (slug: string) => Promise.all(templateBySlug.get(slug)!.pageIds.map(loadBlock));
 
 export async function copyFullPage(slug: string) {
   const ready = fullReady(slug);

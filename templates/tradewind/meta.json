@@ -4,6 +4,15 @@
   "source": "New section patterns from seaairglobal.com pages / and /services/ocean-services (structure only; placeholder copy, original colours, library images). Navbar, footer, stats, blog, benefits, page hero and FAQ reuse existing library blocks.",
   "fonts": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap",
   "font_names": "Outfit (400, 500, 600, 700, 800)",
+  "page": [
+    "header11",
+    "layout16",
+    "feature14",
+    "feature15",
+    "testimonial5",
+    "feature17",
+    "layout17"
+  ],
   "blocks": [
     {
       "key": "header11",

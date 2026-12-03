@@ -8,7 +8,7 @@ export interface BlockInfo {
 }
 export interface TemplateInfo {
   slug: string; name: string; source: string; fontNames: string; kind: 'Complete page' | 'Section set';
-  missing: string[]; globalId: string; blockIds: string[];
+  missing: string[]; globalId: string; blockIds: string[]; pageIds: string[];
 }
 export interface ImageInfo { key: string; file: string; path: string; ready: boolean; ratio: string; size: string; use: string; alt: string; prompt: string; figma: string }
 export interface LibraryIndex { templates: TemplateInfo[]; blocks: BlockInfo[]; categories: string[]; images: ImageInfo[]; tests: { key: string; name: string }[]; built: string }
