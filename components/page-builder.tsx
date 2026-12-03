@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { ClipboardPasteIcon, CopyIcon } from 'lucide-react';
 import { PageHeader } from '@/components/app-shell';
-import { previewSrc } from '@/components/preview';
+import { previewSrc } from '@/lib/library';
 import { ModeToggle, Preview } from '@/components/preview';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -91,7 +91,7 @@ export function PageBuilder() {
         {!page.length && (
           <div className="mt-8 rounded-xl border border-dashed px-6 py-14 text-center" data-page-empty>
             <p className="font-medium">No blocks yet</p>
-            <p className="mt-1 text-sm text-muted-foreground">Copy a block in <Link href="/" className="font-medium text-accent-foreground underline underline-offset-4">Blocks</Link>, then press Ctrl/Cmd + V here.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Copy a block in <Link href="/" className="font-medium text-accent-foreground underline underline-offset-4">Blocks</Link>, then press Ctrl/Cmd + V here. Or start from a full <Link href="/templates" className="font-medium text-accent-foreground underline underline-offset-4">template</Link>.</p>
           </div>
         )}
       </div>

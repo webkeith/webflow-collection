@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ChevronLeftIcon, ChevronRightIcon, CopyIcon, XIcon } from 'lucide-react';
-import { ModeToggle, Preview, ViewportToggle, previewSrc, type Viewport } from '@/components/preview';
+import { ModeToggle, Preview, ViewportToggle, type Viewport } from '@/components/preview';
+import { previewSrc } from '@/lib/library';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { addToPage, copyBlock, copyHtml, downloadJson, setMode } from '@/lib/actions';
@@ -39,6 +41,7 @@ export function BlockDetail({ block, list, onShow }: { block: BlockInfo | null; 
               {!block.global && <Button variant="link" onClick={() => addToPage(block.id)}>Add to page</Button>}
               {!block.global && <Button variant="link" onClick={() => copyHtml(block.id)}>Copy HTML</Button>}
               <Button variant="link" onClick={() => downloadJson(block.id)}>Download JSON</Button>
+              {!block.global && <Button variant="link" asChild><Link href={`/templates/${block.slug}?block=${block.key}`}>Open in template</Link></Button>}
               <Button onClick={() => copyBlock(block.id)}><CopyIcon />Copy to Webflow</Button>
             </div>
           </div>

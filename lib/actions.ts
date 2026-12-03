@@ -1,8 +1,8 @@
 'use client';
 import { toast } from 'sonner';
-import { blockById, library } from './library';
+import { blockById, library, templateBySlug } from './library';
 import { adaptForWebflow, detectMode, instantiate, mergeItems, modeLabel, plural, usedIds, uuid } from './payload';
-import { getState, loadBlock, modeOf, peekBlock, setState, type Clip } from './store';
+import { fullModeOf, getState, loadBlock, modeOf, peekBlock, setState, type Clip } from './store';
 import type { BlockData, Mode, PageItem } from './types';
 
 let inCopy = false;
@@ -86,6 +86,12 @@ export function setMode(id: string, mode: Mode) {
   if (mode === 'static') modes[id] = 'static'; else delete modes[id];
   setState({ modes });
 }
+export function setFullMode(slug: string, mode: Mode) {
+  const fullModes = { ...getState().fullModes };
+  if (mode === 'static') fullModes[slug] = 'static'; else delete fullModes[slug];
+  setState({ fullModes });
+}
+
 function savePage(page: PageItem[], extra: Partial<ReturnType<typeof getState>> = {}) {
   if (!setState({ page, pageNotes: [], ...extra })) toast.error('The page is too large to save in this browser. Use Download page to keep it.');
 }
@@ -117,6 +123,35 @@ export async function addToPage(id: string) {
   setState({ selected: id });
   setClip(raw, id, info.name, info.tplName, mode);
   if (pasteInto(raw, id, info.name, info.tplName, mode, true)) toast.success(`Added the ${modeLabel(mode)} to the end of the page.`);
+}
+
+async function fullItems(slug: string): Promise<PageItem[]> {
+  const tpl = templateBySlug.get(slug)!;
+  const mode = fullModeOf(getState(), slug);
+  const data = await Promise.all(tpl.pageIds.map(loadBlock));
+  const used = usedIds(getState().page);
+  return tpl.pageIds.map((id, i) => {
+    const made = instantiate(sourceText(data[i], mode), used);
+    for (const e of made.data.payload.ix2.events) used[e.id] = true;
+    for (const a of made.data.payload.ix2.actionLists) used[a.id] = true;
+    return { uid: uuid(), src: id, name: blockById.get(id)!.name, tpl: tpl.name, mode, data: made.data, report: made.report };
+  });
+}
+export const fullReady = (slug: string) => templateBySlug.get(slug)!.pageIds.every((id) => peekBlock(id));
+export const preloadFull = (slug: string) => Promise.all(templateBySlug.get(slug)!.pageIds.map(loadBlock));
+
+export async function copyFullPage(slug: string) {
+  const ready = fullReady(slug);
+  const items = await fullItems(slug);
+  const merged = mergeItems(items), p = merged.data.payload;
+  if (!writeClipboard('application/json', forWebflow(JSON.stringify(merged.data)))) { if (ready) toast.error(BLOCKED); else toast.message('Ready. Press copy once more.'); return; }
+  toast.success(`Copied the ${modeLabel(fullModeOf(getState(), slug))} of the full page: ${plural(items.length, 'section')}, ${plural(p.nodes.length, 'element')}, ${plural(p.ix2.events.length, 'interaction trigger')}. Paste Global styles first.`);
+}
+export async function openFullInPage(slug: string) {
+  const added = await fullItems(slug);
+  const before = getState().page;
+  savePage([...before, ...added], { pageSel: null });
+  toast.success(`Added ${plural(added.length, 'section')} to the Page builder` + (before.length ? ', after the blocks already there.' : '.'));
 }
 
 const itemText = (it: PageItem) => JSON.stringify(it.data);

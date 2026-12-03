@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Template, buildBlock, buildGlobal, type BuiltBlock } from '../engine/webflow';
-import type { BlockMeta, Registry } from '../engine/types';
+import type { BlockMeta, Registry, TemplateMeta } from '../engine/types';
 import type { BlockInfo, ImageInfo, LibraryIndex, TemplateInfo } from '../lib/types';
 import { buildTests } from './paste-tests';
 
@@ -26,6 +26,7 @@ for (const extra of ['placeholder.svg', 'placeholder.webp']) if (existsSync(path
 const localPath = new Map(images.map((i) => [i.key, i.path]));
 const resolveLocal = (html: string) => html.replace(/lib-image:([\w-]+)/g, (_, k: string) => localPath.get(k) ?? localPath.get('placeholder')!);
 
+// Previews are written as .htm, not .html: Vercel serves every .html file of a static export without its extension, so .html addresses 404 there.
 function previewDoc(tpl: Template, body: string, navScript: boolean, spacer: boolean): string {
   const sprite = tpl.$('svg').first();
   const fonts = tpl.meta.fonts ? `<link rel="stylesheet" href="${tpl.meta.fonts}">` : '';
@@ -33,6 +34,15 @@ function previewDoc(tpl: Template, body: string, navScript: boolean, spacer: boo
     + `<meta name="robots" content="noindex">${fonts}<link rel="stylesheet" href="/preview/${tpl.meta.slug}.css"><base target="_blank"></head><body>`
     + (sprite.length ? tpl.$.html(sprite) : '') + '<div class="page-wrapper">' + resolveLocal(body) + '</div>'
     + (spacer ? '<div style="height:22rem"></div>' : '') + (navScript ? tpl.navScript : '') + '</body></html>';
+}
+
+const PAGE_ORDER = ['Navbar', 'Hero Header', 'Logo List', 'Feature', 'How It Works', 'Layout', 'Stats', 'Gallery', 'Menu', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Events', 'Contact', 'CTA', 'Footer'];
+const PAGE_LIMIT: Record<string, number> = { Feature: 2, Layout: 2 };
+
+/** The blocks that make up a template's full page: "page" in meta.json, or one block per category in a typical page order. */
+function pageKeys(meta: TemplateMeta): string[] {
+  if (meta.page?.length) return meta.page;
+  return PAGE_ORDER.flatMap((c) => meta.blocks.filter((b) => b.category === c).slice(0, PAGE_LIMIT[c] ?? 1).map((b) => b.key));
 }
 
 function includes(meta: BlockMeta, r: BuiltBlock): string {
@@ -54,19 +64,30 @@ for (const slug of TEMPLATE_ORDER) {
     nav: false, global: true, nodes: g.payload.nodes.length, styles: g.payload.styles.length, triggers: 0,
     classes: g.payload.styles.filter((s) => !s.comb).map((s) => s.name).sort(), ixDocs: [], unsupported: [], includes: '' });
   const ids: string[] = [];
+  const built = new Map<string, { meta: BlockMeta; html: string; htmlStatic: string }>();
   for (const meta of tpl.meta.blocks) {
     const r = buildBlock(tpl, meta);
     const id = `${slug}-${meta.key}`;
     write(`data/blocks/${id}.json`, JSON.stringify({ json: r.json, jsonStatic: r.jsonStatic, html: r.html, htmlStatic: r.htmlStatic }));
-    write(`preview/${id}.html`, previewDoc(tpl, r.html, !!meta.nav, !!meta.nav));
-    write(`preview/${id}.static.html`, previewDoc(tpl, r.htmlStatic, false, false));
+    write(`preview/${id}.htm`, previewDoc(tpl, r.html, !!meta.nav, !!meta.nav));
+    write(`preview/${id}.static.htm`, previewDoc(tpl, r.htmlStatic, false, false));
     const p = r.json.payload;
     blocks.push({ id, slug, tplName: tpl.meta.name, key: meta.key, name: meta.name, category: meta.category, desc: meta.desc ?? '', nav: !!meta.nav, global: false,
       nodes: p.nodes.length, styles: p.styles.length, triggers: p.ix2.events.length, classes: [...new Set(p.styles.filter((s) => !s.comb).map((s) => s.name))].sort(),
       ixDocs: r.ixDocs, unsupported: r.ixUnsupported, includes: includes(meta, r) });
     ids.push(id);
+    built.set(meta.key, { meta, html: r.html, htmlStatic: r.htmlStatic });
   }
-  templates.push({ slug, name: tpl.meta.name, source: tpl.meta.source ?? '', fontNames: tpl.meta.font_names ?? '', globalId, blockIds: ids });
+  const page = pageKeys(tpl.meta).map((k) => {
+    const b = built.get(k);
+    if (!b) throw new Error(`${slug}: "page" in meta.json lists "${k}", which is not a block key`);
+    return b;
+  });
+  const hasNav = page.some((b) => b.meta.nav), hasFooter = page.some((b) => b.meta.category === 'Footer');
+  write(`preview/full/${slug}.htm`, previewDoc(tpl, page.map((b) => b.html).join(''), hasNav, false));
+  write(`preview/full/${slug}.static.htm`, previewDoc(tpl, page.map((b) => b.htmlStatic).join(''), false, false));
+  templates.push({ slug, name: tpl.meta.name, source: tpl.meta.source ?? '', fontNames: tpl.meta.font_names ?? '', kind: hasNav && hasFooter ? 'Complete page' : 'Section set',
+    missing: [...(hasNav ? [] : ['navbar']), ...(hasFooter ? [] : ['footer'])], globalId, blockIds: ids, pageIds: page.map((b) => `${slug}-${b.meta.key}`) });
 }
 
 const tests = buildTests();

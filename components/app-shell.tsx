@@ -37,7 +37,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
       </Link>
       <nav aria-label="Main" className="flex flex-col gap-0.5">
         <NavLink href="/" active={pathname === '/' && !cat} onNavigate={onNavigate}><BlocksIcon className="size-4" />Blocks<Count>{library.blocks.length}</Count></NavLink>
-        <NavLink href="/templates" active={pathname === '/templates'} onNavigate={onNavigate}><PanelsTopLeftIcon className="size-4" />Templates<span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[0.6875rem] font-medium text-accent-foreground">Soon</span></NavLink>
+        <NavLink href="/templates" active={pathname.startsWith('/templates')} onNavigate={onNavigate}><PanelsTopLeftIcon className="size-4" />Templates<Count>{library.templates.length}</Count></NavLink>
         <NavLink href="/page-builder" active={pathname === '/page-builder'} onNavigate={onNavigate}><LayersIcon className="size-4" />Page builder<Count>{pageCount || ''}</Count></NavLink>
         <NavLink href="/images" active={pathname === '/images'} onNavigate={onNavigate}><ImageIcon className="size-4" />Images<Count>{urlCount}/{library.images.length}</Count></NavLink>
         <NavLink href="/checks" active={pathname === '/checks'} onNavigate={onNavigate}><ClipboardCheckIcon className="size-4" />Paste checks</NavLink>

@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { SearchIcon } from 'lucide-react';
 import { PageHeader } from '@/components/app-shell';
 import { BlockDetail } from '@/components/block-detail';
-import { previewSrc } from '@/components/preview';
+import { previewSrc } from '@/lib/library';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { blockById, library } from '@/lib/library';

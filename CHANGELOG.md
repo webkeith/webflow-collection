@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.1 (2026-12-03)
+- **Fixed previews showing the app with a 404 on Vercel.** Vercel serves every `.html` file of a static export without its extension, so the preview iframes requested addresses that did not exist and got the 404 page. Previews are now generated as `.htm`, which is served the same way by Vercel, `npm run dev` and `npm run start`.
+- **Templates are back** as complete pages: cards preview the composed page, each template opens at `/templates/<slug>` with **Copy full page**, **Edit in Page builder**, the Interactive / Static switch and the section dropdown. Blocks stays the home page; a block's preview links to its template.
+
 ## v2.1.0 (2026-12-03)
 - **Blocks is the home page and shows only blocks**: a gallery of block thumbnails, with categories in the sidebar and style and search filters. Clicking a block opens its full, live preview with the copy actions, the Interactive / Static switch, preview widths and previous/next.
 - **Templates** now shows "Coming soon". Template pages, Copy full page and the sections dropdown are removed; the `page` lists in `meta.json` are kept for when it returns.
