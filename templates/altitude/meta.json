@@ -1,0 +1,430 @@
+{
+  "slug": "altitude",
+  "name": "Altitude",
+  "source": "Section patterns analysed from angelmedflight.com (structure only; placeholder copy, original colours, library images)",
+  "fonts": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
+  "font_names": "Manrope (400, 500, 600, 700, 800)",
+  "blocks": [
+    {
+      "key": "navbar2",
+      "selector": "header.navbar2_component",
+      "name": "Navbar: announcement ticker, phone block, call button",
+      "category": "Navbar",
+      "desc": "Scrolling announcement bar, logo, three dropdowns, four links, 24/7 phone block and call button; mobile drawer plus a sticky two-button call bar under 768px.",
+      "nav": true,
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".navbar2_announcement",
+          "track": ".navbar2_ticker"
+        }
+      ],
+      "static": {
+        "css": [
+          "& .navbar2_ticker-text { white-space: normal; text-align: center; }"
+        ]
+      }
+    },
+    {
+      "key": "header5",
+      "selector": "section.section_header5",
+      "name": "Header: phone-first hero, collage + review marquee",
+      "category": "Hero Header",
+      "desc": "H1, intro, large call button, 24/7 phone block and 'request a call back' link; three-image collage; rating summary with a scrolling review strip.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".marquee",
+          "track": ".marquee_track"
+        }
+      ]
+    },
+    {
+      "key": "header6",
+      "selector": "section.section_header6",
+      "name": "Header: split with overlapping images",
+      "category": "Hero Header",
+      "desc": "Inner-page hero: tagline, H1, two paragraphs, two buttons, two overlapping photos."
+    },
+    {
+      "key": "cta2",
+      "selector": "section.section_cta2",
+      "name": "CTA: call strip",
+      "category": "CTA",
+      "desc": "Dark rounded strip with headline, 24/7 phone block, call and callback buttons. Repeat between sections."
+    },
+    {
+      "key": "feature9",
+      "selector": "section.section_feature9",
+      "name": "Feature: trust tiles (6)",
+      "category": "Feature",
+      "desc": "Centered header and six icon tiles for credentials, speed and care. Tiles fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_feature9",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "feature9_item",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "feature9_item",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "feature9_item",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "feature9_item",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred from the source); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "process4",
+      "selector": "section.section_process4",
+      "name": "Process: three steps with arrows",
+      "category": "How It Works",
+      "desc": "Three numbered step cards joined by arrow badges (arrows turn downward on tablet). Steps fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_process4",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "process4_item",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "process4_item",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "process4_item",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "process4_item",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred from the source); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "feature10",
+      "selector": "section.section_feature10",
+      "name": "Feature: what's included (6) + call actions",
+      "category": "Feature",
+      "desc": "Six service cards on a tinted band, then callback and call buttons beside a phone block."
+    },
+    {
+      "key": "layout4",
+      "selector": "section.section_layout4",
+      "name": "Layout: image + reassurance checklist",
+      "category": "Layout",
+      "desc": "Large photo beside a headline, paragraph, four-item checklist and call button."
+    },
+    {
+      "key": "stats3",
+      "selector": "section.section_stats3",
+      "name": "Stats: dark band, four numbers",
+      "category": "Stats",
+      "desc": "Centered headline over four large stats with dividers. Stats fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_stats3",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "stats3_item",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "stats3_item",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "stats3_item",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "stats3_item",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred from the source); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "layout5",
+      "selector": "section.section_layout5",
+      "name": "Layout: coverage split with floating checklist card",
+      "category": "Layout",
+      "desc": "Icon, headline, copy and arrow button; photo with an overlapping checklist card. Arrow nudges on hover.",
+      "ix": [
+        {
+          "type": "hover",
+          "trigger": "layout5_button",
+          "in": [
+            {
+              "type": "move",
+              "target": "layout5_arrow",
+              "x": 4,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "layout5_arrow",
+              "x": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "testimonial3",
+      "selector": "section.section_testimonial3",
+      "name": "Testimonial: review marquee + rating",
+      "category": "Testimonial",
+      "desc": "Header with rating summary, full-width scrolling review cards (pause on hover, static for reduced motion), stories link and call button.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".marquee",
+          "track": ".marquee_track"
+        }
+      ]
+    },
+    {
+      "key": "layout6",
+      "selector": "section.section_layout6",
+      "name": "Layout: tabs with image panes",
+      "category": "Layout",
+      "desc": "Vertical tab list (horizontal scroll on tablet) and panes with heading, copy, checklist, two buttons and photo. Accessible tabs script included; all panes show if it is missing.",
+      "static": {
+        "css": [
+          "& .layout6_component { grid-template-columns: 1fr !important; }"
+        ]
+      }
+    },
+    {
+      "key": "faq4",
+      "selector": "section.section_faq4",
+      "name": "FAQ: accordion",
+      "category": "FAQ",
+      "desc": "Centered header and six-question accordion.",
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "faq4_item",
+          "initial": [
+            {
+              "type": "size",
+              "target": "faq4_answer",
+              "value": 0
+            },
+            {
+              "type": "opacity",
+              "target": "faq4_answer",
+              "value": 0
+            },
+            {
+              "type": "rotate",
+              "target": "faq4_icon",
+              "value": 0
+            }
+          ],
+          "first": [
+            {
+              "type": "size",
+              "target": "faq4_answer",
+              "value": "auto",
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "opacity",
+              "target": "faq4_answer",
+              "value": 1,
+              "duration": 250,
+              "easing": "ease"
+            },
+            {
+              "type": "rotate",
+              "target": "faq4_icon",
+              "value": 45,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "opacity",
+              "target": "faq4_answer",
+              "value": 0,
+              "duration": 150,
+              "easing": "ease"
+            },
+            {
+              "type": "size",
+              "target": "faq4_answer",
+              "value": 0,
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "rotate",
+              "target": "faq4_icon",
+              "value": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Accordion (observed '+' toggles): collapsed on load by the interaction; all answers visible if it is missing."
+        }
+      ]
+    },
+    {
+      "key": "contact4",
+      "selector": "section.section_contact4",
+      "name": "Contact: closing CTA with form card",
+      "category": "Contact",
+      "desc": "Dark panel with faint background photo: icon, headline, call button and phone block beside a five-field request form."
+    },
+    {
+      "key": "blog4",
+      "selector": "section.section_blog4",
+      "name": "Blog: social feed cards",
+      "category": "Blog",
+      "desc": "Four square post cards with caption and engagement counts, follow button and social icons. Image zooms on hover.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "blog4_card",
+          "image": "blog4_image"
+        }
+      ]
+    },
+    {
+      "key": "layout7",
+      "selector": "section.section_layout7",
+      "name": "Layout: alternating content rows",
+      "category": "Layout",
+      "desc": "Three image/text rows with optional checklist and accreditation badge; sides alternate."
+    },
+    {
+      "key": "logo3",
+      "selector": "section.section_logo3",
+      "name": "Logo List: certifications grid",
+      "category": "Logo List",
+      "desc": "Eight bordered badge + title items."
+    },
+    {
+      "key": "contact5",
+      "selector": "section.section_contact5",
+      "name": "Contact: details list + form",
+      "category": "Contact",
+      "desc": "Headline, copy and five contact detail links (phone, fax, address, email) beside a form card."
+    },
+    {
+      "key": "blog5",
+      "selector": "section.section_blog5",
+      "name": "Blog: featured stories list",
+      "category": "Blog",
+      "desc": "Large horizontal story cards: image, name, excerpt, read link. Image zooms on hover.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "blog5_card",
+          "image": "blog5_image"
+        }
+      ]
+    },
+    {
+      "key": "layout8",
+      "selector": "section.section_layout8",
+      "name": "Layout: coverage tile map + city links",
+      "category": "Layout",
+      "desc": "Intro beside a tile map of regions (each tile a link), then a four-column city link list."
+    },
+    {
+      "key": "layout9",
+      "selector": "section.section_layout9",
+      "name": "Layout: directory cards",
+      "category": "Layout",
+      "desc": "Six cards with facility name, description, address and phone links."
+    },
+    {
+      "key": "cta3",
+      "selector": "section.section_cta3",
+      "name": "CTA: band with image",
+      "category": "CTA",
+      "desc": "Tinted rounded panel: headline, sentence and button beside a photo."
+    },
+    {
+      "key": "contact6",
+      "selector": "section.section_contact6",
+      "name": "Contact: request-a-call popup",
+      "category": "Contact",
+      "desc": "Paste once per site. Any element with the data-callback-open attribute opens it; Escape, the close button and the backdrop close it; focus is trapped. Shows inline if the script is missing.",
+      "static": {
+        "remove": [
+          "contact6_close"
+        ]
+      }
+    },
+    {
+      "key": "footer2",
+      "selector": "footer.footer2_component",
+      "name": "Footer: brand, two link columns, socials, legal bar",
+      "category": "Footer",
+      "desc": "Brand column with address and phone, two link columns, social icons and a legal disclaimer bar."
+    }
+  ]
+}

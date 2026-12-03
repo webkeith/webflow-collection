@@ -1,0 +1,179 @@
+{
+  "slug": "cantina",
+  "name": "Cantina",
+  "source": "New section patterns from six vatostacosforever.com pages: /, /about-us, /services, /blog, /hayward and /sacramento (structure only; placeholder copy, original colours, library images). Logo marquee, reviews, service rows, video, closing CTA and footer reuse existing library blocks.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap",
+  "font_names": "Rubik (400, 500, 600, 700, 800)",
+  "blocks": [
+    {
+      "key": "navbar7",
+      "selector": "header.navbar7_component",
+      "name": "Navbar: phone + social bar, locations dropdown",
+      "category": "Navbar",
+      "desc": "Skip link, dark utility bar with click-to-call and four icon links, logo, six links plus a Locations dropdown, review link and quote button; drawer under 992px.",
+      "nav": true
+    },
+    {
+      "key": "header14",
+      "selector": "section.section_header14",
+      "name": "Header: centered headline between two tilted photos",
+      "category": "Hero Header",
+      "desc": "Tagline, H1, subline and two buttons centered between two framed, tilted photos, with a floating badge. Photos drop below the text under 992px; CSS rise-in on load."
+    },
+    {
+      "key": "layout19",
+      "selector": "section.section_layout19",
+      "name": "Layout: centered intro + round photo strip",
+      "category": "Layout",
+      "desc": "Centered tagline, H2, paragraph and text link above a row of seven round, ringed thumbnails. Thumbnails zoom on hover and fade up on scroll.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "layout19_thumb",
+          "image": "layout19_image"
+        },
+        {
+          "type": "scroll-into-view",
+          "trigger": "layout19_strip",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "layout19_thumb",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "layout19_thumb",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "layout19_thumb",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "layout19_thumb",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "gallery1",
+      "selector": "section.section_gallery1",
+      "name": "Gallery: photo slider with counter",
+      "category": "Gallery",
+      "desc": "Heading with prev/next buttons and a live counter above a swipeable scroll-snap row of eight captioned photos. Buttons loop at the ends; works by swipe or scroll if the script is missing.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "gallery1_slide",
+          "image": "gallery1_image"
+        }
+      ],
+      "static": {
+        "remove": [
+          "gallery1_controls"
+        ]
+      }
+    },
+    {
+      "key": "menu1",
+      "selector": "section.section_menu1",
+      "name": "Menu: catering price list",
+      "category": "Menu",
+      "desc": "Dark section with four menu groups: priced mains with descriptions, included items as chips, add-ons and drinks with dotted leaders, plus a minimums note and booking button. Groups fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "menu1_component",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "menu1_group",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "menu1_group",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "menu1_group",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "menu1_group",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "gallery2",
+      "selector": "section.section_gallery2",
+      "name": "Gallery: photo mosaic with lightbox",
+      "category": "Gallery",
+      "desc": "Heading, text and button above a six-photo mosaic (one tall, one wide). Tiles zoom on hover and open an accessible lightbox with prev/next, counter, Esc and arrow keys. Without the script the tiles stay plain photos.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "gallery2_tile",
+          "image": "gallery2_image"
+        }
+      ]
+    },
+    {
+      "key": "blog7",
+      "selector": "section.section_blog7",
+      "name": "Blog: dated post index with labels",
+      "category": "Blog",
+      "desc": "Blog page title above a single-column list of posts: date, topic label, title, summary and arrow. Load-more button reveals five posts at a time; all posts show if the script is missing. Arrow nudges on hover.",
+      "ix": [
+        {
+          "type": "hover",
+          "trigger": "blog7_link",
+          "in": [
+            {
+              "type": "move",
+              "target": "blog7_arrow",
+              "x": 4,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "blog7_arrow",
+              "x": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

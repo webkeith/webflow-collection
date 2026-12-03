@@ -1,0 +1,81 @@
+{
+  "slug": "vessel",
+  "name": "Vessel",
+  "source": "Product landing page with a scroll-driven Three.js hero (original design; placeholder copy and a clearly labelled placeholder 3D model)",
+  "fonts": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap",
+  "font_names": "Bricolage Grotesque (400, 500, 600, 700, 800)",
+  "blocks": [
+    {
+      "key": "navbar6",
+      "selector": "header.navbar6_component",
+      "name": "Navbar: product shop bar",
+      "category": "Navbar",
+      "desc": "Skip link, logo, four links, cart icon with count and a shop button on a blurred translucent bar; drawer under 992px.",
+      "nav": true
+    },
+    {
+      "key": "product1",
+      "selector": "div.product1_component",
+      "name": "Product hero: scroll-driven 3D tumbler",
+      "category": "Hero Header",
+      "desc": "Hero and detail sections in one wrapper. A Three.js tumbler sits in the hero's right slot and, as you scroll, rotates in 3D and moves into the detail section's left slot. Colour swatches recolour the model. Static placeholder image in the Designer, with reduced motion or without WebGL."
+    },
+    {
+      "key": "feature19",
+      "selector": "section.section_feature19",
+      "name": "Feature: three proof-point stat cards",
+      "category": "Feature",
+      "desc": "Centred header and three cards with icon, large stat, title and text. Cards fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_feature19",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "feature19_card",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "feature19_card",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "feature19_card",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "feature19_card",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Cards fade up on scroll; visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "cta5",
+      "selector": "section.section_cta5",
+      "name": "CTA: buy band with price",
+      "category": "CTA",
+      "desc": "Headline and reassurance beside a buy card with price, compare-at price, add-to-cart button and shipping, returns and warranty notes."
+    },
+    {
+      "key": "footer6",
+      "selector": "footer.footer6_component",
+      "name": "Footer: brand + three columns",
+      "category": "Footer",
+      "desc": "Brand column with socials, three link columns and a legal row."
+    }
+  ]
+}

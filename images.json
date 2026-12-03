@@ -1,0 +1,149 @@
+{
+  "placeholder": {
+    "file": "placeholder.svg",
+    "alt": "",
+    "ratio": "3:2",
+    "use": "Any image slot: fallback for every key below until its photo exists (SVG; PNG and WebP copies are also in images/)",
+    "status": "ready"
+  },
+  "logo-dark": {
+    "file": "logo-dark.svg",
+    "ratio": "4:1",
+    "size": "256×64",
+    "use": "Placeholder wordmark (dark) for navbars and footers",
+    "alt": "Logo",
+    "prompt": "Replace with your own SVG logo.",
+    "figma": "",
+    "status": "ready"
+  },
+  "logo-light": {
+    "file": "logo-light.svg",
+    "ratio": "4:1",
+    "size": "256×64",
+    "use": "Placeholder wordmark (white) for navbars and footers",
+    "alt": "Logo",
+    "prompt": "Replace with your own SVG logo.",
+    "figma": "",
+    "status": "ready"
+  },
+  "tumbler-placeholder": {
+    "file": "tumbler-placeholder.svg",
+    "ratio": "3:5",
+    "size": "240×400",
+    "use": "Static fallback for the Vessel 3D tumbler (Designer, reduced motion, no WebGL). Replace with a product photo or render.",
+    "alt": "Placeholder tumbler model",
+    "prompt": "Replace with a transparent-background product render of your tumbler.",
+    "figma": "",
+    "status": "ready"
+  },
+  "blog-1": {
+    "file": "blog-1.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Blog post cards and article images",
+    "alt": "Open notebook, pen and a cup of coffee on a desk",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "blog-2": {
+    "file": "blog-2.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Blog post cards and article images",
+    "alt": "Hands reviewing printed charts beside a laptop",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "blog-3": {
+    "file": "blog-3.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Blog post cards and article images",
+    "alt": "Two colleagues talking at a desk with a laptop",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "blog-4": {
+    "file": "blog-4.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Blog post cards and article images",
+    "alt": "Laptop, notebook and note cards on a sunlit desk",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "blog-5": {
+    "file": "blog-5.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Blog post cards and article images",
+    "alt": "Person writing in a notebook at a desk by a window",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "blog-6": {
+    "file": "blog-6.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Blog post cards and article images",
+    "alt": "Laptop and notebook on a wooden desk by a window",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "featured-image-1": {
+    "file": "featured-image-1.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Feature, layout, card and gallery images",
+    "alt": "Hand holding a tablet showing an abstract app screen",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "featured-image-2": {
+    "file": "featured-image-2.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Feature, layout, card and gallery images",
+    "alt": "Hand holding a tablet with an abstract blue screen",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "featured-image-3": {
+    "file": "featured-image-3.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Feature, layout, card and gallery images; avatars",
+    "alt": "Team of four working together around a table",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "dark-background": {
+    "file": "dark-background.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Full-bleed section backgrounds under a dark overlay",
+    "alt": "Plant in a ceramic vase against a warm wall",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  },
+  "light-background": {
+    "file": "light-background.png",
+    "ratio": "16:9",
+    "size": "1672×941",
+    "use": "Full-bleed section backgrounds under dark text",
+    "alt": "Soft off-white abstract texture",
+    "prompt": "",
+    "figma": "",
+    "status": "ready"
+  }
+}

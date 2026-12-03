@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Lantern</title>
+<meta content="Lantern template" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="css/client-first.css" rel="stylesheet"/>
+<link href="css/home.css" rel="stylesheet"/>
+</head>
+<body>
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<defs>
+<symbol fill="none" id="i-arrow" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M5 12h14M13 18l6-6M13 6l6 6"></path></symbol>
+<symbol fill="none" id="i-chevron" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></symbol>
+<symbol fill="none" id="i-menu" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol>
+<symbol fill="none" id="i-cross" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M10 21h4v-9h5V8h-5V3h-4v5H5v4h5z"></path></symbol>
+<symbol fill="none" id="i-heart" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"></path></symbol>
+<symbol fill="none" id="i-question" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M8 8a3.5 3 0 0 1 3.5-3h1A3.5 3 0 0 1 16 8a3 3 0 0 1-2 3 3 4 0 0 0-2 4M12 19v.01"></path></symbol>
+<symbol fill="none" id="i-message" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M8 9h8M8 13h6M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"></path></symbol>
+<symbol fill="none" id="i-users" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"></path></symbol>
+<symbol fill="none" id="i-book" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"></path></symbol>
+<symbol fill="none" id="i-compass" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M8 16l2-6 6-2-2 6-6 2M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"></path></symbol>
+<symbol fill="none" id="i-facebook" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H7"></path></symbol>
+<symbol fill="none" id="i-instagram" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16.5 7.5v.01"></path></symbol>
+<symbol fill="none" id="i-youtube" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM10 9l5 3-5 3z"></path></symbol>
+<symbol fill="none" id="i-x" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4l11.733 16H20L8.267 4zM4 20l6.768-6.768m2.46-2.46L20 4"></path></symbol>
+<symbol fill="none" id="i-tiktok" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 7.917v4.034a9.95 9.95 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2V3h4.083A6.005 6.005 0 0 0 21 7.917"></path></symbol>
+</defs>
+</svg>
+<div class="page-wrapper">
+<div class="global-styles"></div>
+<header class="navbar_component">
+<div class="padding-global">
+<div class="container-large">
+<div class="navbar_container">
+<a aria-current="page" aria-label="Home" class="navbar_logo-link" href="#">
+<img alt="Logo" class="navbar_logo" height="128" src="lib-image:logo-light" width="128"/>
+</a>
+<nav aria-label="Main" class="navbar_menu" id="navbar-menu">
+<div class="navbar_dropdown">
+<button aria-controls="dropdown-topics" aria-expanded="false" class="navbar_dropdown-toggle" type="button">
+<span>Nav link 1</span>
+<svg aria-hidden="true" class="navbar_dropdown-icon" viewbox="0 0 24 24"><use href="#i-chevron"></use></svg>
+</button>
+<div class="navbar_dropdown-list" id="dropdown-topics">
+<div class="padding-global">
+<div class="container-large navbar_dropdown-content">
+<div class="navbar_dropdown-header">
+<span class="text-style-tagline text-color-green">The section in plain, friendly.</span>
+<a class="button is-text is-icon" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+<div class="navbar_dropdown-grid">
+<a class="navbar_dropdown-link" href="#">Nav link 2</a>
+<a class="navbar_dropdown-link" href="#">Nav link 3</a>
+<a class="navbar_dropdown-link" href="#">Nav link 4</a>
+<a class="navbar_dropdown-link" href="#">Nav link 5</a>
+<a class="navbar_dropdown-link" href="#">Nav link 6</a>
+<a class="navbar_dropdown-link" href="#">Nav link 7</a>
+<a class="navbar_dropdown-link" href="#">Nav link 8</a>
+<a class="navbar_dropdown-link" href="#">Nav link 9</a>
+<a class="navbar_dropdown-link" href="#">Nav link 10</a>
+<a class="navbar_dropdown-link" href="#">Nav link 11</a>
+<a class="navbar_dropdown-link" href="#">Nav link 12</a>
+<a class="navbar_dropdown-link" href="#">Nav link 13</a>
+<a class="navbar_dropdown-link" href="#">Nav link 14</a>
+<a class="navbar_dropdown-link" href="#">Nav link 15</a>
+<a class="navbar_dropdown-link" href="#">Nav link 16</a>
+<a class="navbar_dropdown-link" href="#">Nav link 17</a>
+<a class="navbar_dropdown-link" href="#">Nav link 18</a>
+<a class="navbar_dropdown-link" href="#">Nav link 19</a>
+<a class="navbar_dropdown-link" href="#">Nav link 20</a>
+<a class="navbar_dropdown-link" href="#">Nav link 21</a>
+<a class="navbar_dropdown-link" href="#">Nav link 22</a>
+<a class="navbar_dropdown-link" href="#">Nav link 23</a>
+<a class="navbar_dropdown-link" href="#">Nav link 24</a>
+<a class="navbar_dropdown-link" href="#">Nav link 25</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="navbar_dropdown">
+<button aria-controls="dropdown-learn" aria-expanded="false" class="navbar_dropdown-toggle" type="button">
+<span>Nav link 26</span>
+<svg aria-hidden="true" class="navbar_dropdown-icon" viewbox="0 0 24 24"><use href="#i-chevron"></use></svg>
+</button>
+<div class="navbar_dropdown-list" id="dropdown-learn">
+<div class="padding-global">
+<div class="container-large navbar_dropdown-content">
+<div class="navbar_dropdown-header">
+<span class="text-style-tagline text-color-green">Short label</span>
+<a class="button is-text is-icon" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+<div class="navbar_dropdown-grid is-learn">
+<a class="navbar_dropdown-link" href="#">Nav link 27</a>
+<a class="navbar_dropdown-link" href="#">Nav link 28</a>
+<a class="navbar_dropdown-link" href="#">Nav link 29</a>
+<a class="navbar_dropdown-link" href="#">Nav link 30</a>
+<a class="navbar_dropdown-link" href="#">Nav link 31</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<a class="navbar_link" href="#">Nav link 32</a>
+<a class="navbar_link" href="#">Nav link 33</a>
+<a class="navbar_link" href="#">Nav link 34</a>
+</nav>
+<div class="navbar_button-wrapper">
+<a class="button is-small" href="#">Button label</a>
+<button aria-controls="navbar-menu" aria-expanded="false" aria-label="Open menu" class="navbar_menu-button" type="button">
+<span aria-hidden="true" class="icon-embed-medium"><svg viewbox="0 0 24 24"><use href="#i-menu"></use></svg></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="main-wrapper">
+<section class="section_home-hero">
+<div aria-hidden="true" class="home-hero_background">
+<img alt="" class="home-hero_background-image" src="lib-image:placeholder"/>
+</div>
+<div class="padding-global">
+<div class="container-large">
+<div class="home-hero_component">
+<div class="home-hero_content padding-section-large">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline text-color-green">The reader knows what to.</div>
+</div>
+<div class="margin-bottom margin-small">
+<h1 class="heading-style-h1">Hero headline that states the main promise</h1>
+</div>
+<div class="margin-bottom margin-small">
+<p class="text-size-large text-weight-medium">What to do next. Replace it with your own message, keep.</p>
+</div>
+<div class="margin-bottom margin-small">
+<p class="home-hero_questions text-size-regular">Your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation itself. Placeholder.</p>
+</div>
+<p class="text-size-medium">Lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that describes this part of the section in plain, friendly language so the reader knows what to.</p>
+<div class="margin-top margin-medium">
+<div class="button-group">
+<a class="button is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+<a class="button is-secondary is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+<div class="margin-top margin-small">
+<p class="text-size-small text-style-italic text-color-muted">Before any detail about the organisation itself. Placeholder text that describes this part of the section in.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="home-hero_image-wrapper">
+<img alt="Landscape at dusk" class="home-hero_image" fetchpriority="high" src="lib-image:landscape-dusk"/>
+</div>
+</section>
+<section class="section_home-paths background-color-white">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="margin-bottom margin-xlarge">
+<div class="max-width-large align-center text-align-center">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline text-color-green">Short label</div>
+</div>
+<div class="margin-bottom margin-small">
+<h2 class="heading-style-h2">Section headline goes here</h2>
+</div>
+<p class="text-size-medium">Placeholder text that describes this part of the section in plain, friendly language so the reader knows what to expect and what to do next. Replace it with.</p>
+</div>
+</div>
+<div class="home-paths_component">
+<div class="home-paths_list">
+<a class="home-paths_card" href="#">
+<div class="home-paths_icon"><span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-heart"></use></svg></span></div>
+<div class="home-paths_card-content">
+<h3 class="text-size-xlarge">Card title</h3>
+<p class="home-paths_card-description text-size-regular">The section in plain, friendly language so the reader knows what to expect and.</p>
+<span class="home-paths_card-link">Link label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</div>
+<div class="home-paths_card-background">
+<img alt="" class="home-paths_card-image" loading="lazy" src="lib-image:architecture"/>
+<div class="home-paths_card-gradient"></div>
+</div>
+</a>
+<a class="home-paths_card" href="#">
+<div class="home-paths_icon is-green"><span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-question"></use></svg></span></div>
+<div class="home-paths_card-content">
+<h3 class="text-size-xlarge">Card title that names this item</h3>
+<p class="home-paths_card-description text-size-regular">The reader knows what to expect and what to do next. Replace it with your own message, keep sentences short.</p>
+<span class="home-paths_card-link">Link label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</div>
+<div class="home-paths_card-background">
+<img alt="" class="home-paths_card-image" loading="lazy" src="lib-image:workspace-flatlay"/>
+<div class="home-paths_card-gradient"></div>
+</div>
+</a>
+<a class="home-paths_card" href="#">
+<div class="home-paths_icon is-ivory"><span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-message"></use></svg></span></div>
+<div class="home-paths_card-content">
+<h3 class="text-size-xlarge">Card title</h3>
+<p class="home-paths_card-description text-size-regular">What to do next. Replace it with your own message, keep sentences short, and lead with.</p>
+<span class="home-paths_card-link">Link label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</div>
+<div class="home-paths_card-background">
+<img alt="" class="home-paths_card-image" loading="lazy" src="lib-image:meeting-conversation"/>
+<div class="home-paths_card-gradient"></div>
+</div>
+</a>
+<a class="home-paths_card" href="#">
+<div class="home-paths_icon is-terracotta"><span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-users"></use></svg></span></div>
+<div class="home-paths_card-content">
+<h3 class="text-size-xlarge">Card title that names this item</h3>
+<p class="home-paths_card-description text-size-regular">Your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation.</p>
+<span class="home-paths_card-link">Link label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</div>
+<div class="home-paths_card-background">
+<img alt="" class="home-paths_card-image" loading="lazy" src="lib-image:hero-team"/>
+<div class="home-paths_card-gradient"></div>
+</div>
+</a>
+<a class="home-paths_card" href="#">
+<div class="home-paths_icon"><span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-book"></use></svg></span></div>
+<div class="home-paths_card-content">
+<h3 class="text-size-xlarge">Card title that names this item</h3>
+<p class="home-paths_card-description text-size-regular">Lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that describes this.</p>
+<span class="home-paths_card-link">Link label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</div>
+<div class="home-paths_card-background">
+<img alt="" class="home-paths_card-image" loading="lazy" src="lib-image:mobile-hand"/>
+<div class="home-paths_card-gradient"></div>
+</div>
+</a>
+<a class="home-paths_card" href="#">
+<div class="home-paths_icon is-green"><span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-compass"></use></svg></span></div>
+<div class="home-paths_card-content">
+<h3 class="text-size-xlarge">Card title</h3>
+<p class="home-paths_card-description text-size-regular">Before any detail about the organisation itself. Placeholder text that describes this part of the section in plain, friendly language.</p>
+<span class="home-paths_card-link">Link label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</div>
+<div class="home-paths_card-background">
+<img alt="" class="home-paths_card-image" loading="lazy" src="lib-image:portrait-support"/>
+<div class="home-paths_card-gradient"></div>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-topics background-color-sage">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="home-topics_component">
+<div class="home-topics_content">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline text-color-green">Short label</div>
+</div>
+<div class="margin-bottom margin-small">
+<h2 class="heading-style-h3 text-color-heading">Section headline goes here</h2>
+</div>
+<div class="margin-bottom margin-medium">
+<div class="home-topics_text">
+<p class="text-size-medium">Placeholder text that describes this part of the section in.</p>
+<p class="text-size-medium">The section in plain, friendly language so the reader knows what to expect and what to do next. Replace it with your own message.</p>
+<p class="text-size-medium">The reader knows what to expect and what to do next. Replace it with your own message, keep sentences short, and lead with the benefit for the.</p>
+</div>
+</div>
+<div class="button-group">
+<a class="button is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+<div class="home-topics_topics">
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+<a class="home-topics_topic-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-cross"></use></svg></span><span>Link label</span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-spotlight background-color-navy">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="home-spotlight_component">
+<div class="home-spotlight_image-wrapper">
+<img alt="Photo illustrating this topic" class="home-spotlight_image" loading="lazy" src="lib-image:feature-laptop"/>
+</div>
+<div class="home-spotlight_content">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline text-color-gold">Short label</div>
+</div>
+<div class="margin-bottom margin-small">
+<h2 class="heading-style-h3">Section headline goes here</h2>
+</div>
+<div class="margin-bottom margin-medium">
+<p class="text-size-medium">What to do next. Replace it with your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that describes this part of the section in plain, friendly language so the.</p>
+</div>
+<div class="button-group">
+<a class="button is-secondary is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-cards background-color-white">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="margin-bottom margin-xlarge">
+<div class="home-cards_header">
+<div class="home-cards_header-content">
+<div class="text-style-tagline text-color-green">Short label</div>
+<h2 class="heading-style-h3 text-color-heading">Section headline goes here</h2>
+<p class="text-size-medium">Your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text.</p>
+<p class="text-size-medium">Lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that describes this part of the section in plain, friendly language so the reader knows what to expect.</p>
+<p class="text-size-medium">Before any detail about the organisation itself. Placeholder text that describes this part of.</p>
+</div>
+<div class="button-group hide-mobile-landscape">
+<a class="button is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+<div class="home-cards_component">
+<div class="home-cards_list">
+<a class="home-cards_card" href="#">
+<img alt="" class="home-cards_card-image" loading="lazy" src="lib-image:landscape-dusk"/>
+<div class="home-cards_card-overlay"></div>
+<div class="home-cards_card-content">
+<h3 class="heading-style-h5">Card title</h3>
+<p class="home-cards_card-description text-size-regular">Placeholder text that describes this part of the section.</p>
+</div>
+</a>
+<a class="home-cards_card" href="#">
+<img alt="" class="home-cards_card-image" loading="lazy" src="lib-image:architecture"/>
+<div class="home-cards_card-overlay"></div>
+<div class="home-cards_card-content">
+<h3 class="heading-style-h5">Card title</h3>
+<p class="home-cards_card-description text-size-regular">The section in plain, friendly language so the reader knows what to expect and.</p>
+</div>
+</a>
+<a class="home-cards_card" href="#">
+<img alt="" class="home-cards_card-image" loading="lazy" src="lib-image:workspace-flatlay"/>
+<div class="home-cards_card-overlay"></div>
+<div class="home-cards_card-content">
+<h3 class="heading-style-h5">Card title</h3>
+<p class="home-cards_card-description text-size-regular">The reader knows what to expect and what to do next. Replace it with your own.</p>
+</div>
+</a>
+<a class="home-cards_card" href="#">
+<img alt="" class="home-cards_card-image" loading="lazy" src="lib-image:meeting-conversation"/>
+<div class="home-cards_card-overlay"></div>
+<div class="home-cards_card-content">
+<h3 class="heading-style-h5">Card title that names this item</h3>
+<p class="home-cards_card-description text-size-regular">What to do next. Replace it with your.</p>
+</div>
+</a>
+<a class="home-cards_card" href="#">
+<img alt="" class="home-cards_card-image" loading="lazy" src="lib-image:hero-team"/>
+<div class="home-cards_card-overlay"></div>
+<div class="home-cards_card-content">
+<h3 class="heading-style-h5">Card title</h3>
+<p class="home-cards_card-description text-size-regular">Your own message, keep sentences short, and lead with the benefit for the.</p>
+</div>
+</a>
+<a class="home-cards_card" href="#">
+<img alt="" class="home-cards_card-image" loading="lazy" src="lib-image:mobile-hand"/>
+<div class="home-cards_card-overlay"></div>
+<div class="home-cards_card-content">
+<h3 class="heading-style-h5">Card title</h3>
+<p class="home-cards_card-description text-size-regular">Lead with the benefit for the visitor before any detail about the.</p>
+</div>
+</a>
+</div>
+</div>
+<div class="home-cards_mobile-button button-group">
+<a class="button is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-interlude background-color-sand">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="max-width-large align-center text-align-center">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline text-color-green">Before any detail about.</div>
+</div>
+<div class="margin-bottom margin-small">
+<h2 class="heading-style-h2">Section headline goes here</h2>
+</div>
+<div class="margin-bottom margin-medium">
+<p class="text-size-medium">Placeholder text that describes this part of the section in plain, friendly language so the reader knows what to expect and what to do next. Replace it with your own message, keep sentences.</p>
+</div>
+<div class="button-group is-center">
+<a class="button is-secondary is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-statement background-color-ivory">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="max-width-large align-center text-align-center">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline text-color-green">Short label</div>
+</div>
+<div class="margin-bottom margin-small">
+<h2 class="heading-style-h2">Section title</h2>
+</div>
+<div class="margin-bottom margin-medium">
+<div class="home-statement_text">
+<p class="text-size-medium">The section in plain, friendly language so the reader knows what to expect and what to do next. Replace it with your.</p>
+<p class="text-size-medium">The reader knows what to expect and what to do next. Replace it with your own message, keep sentences short, and lead with the benefit for the.</p>
+<p class="text-size-medium">What to do next. Replace it with your own message.</p>
+<p class="text-size-medium">Your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that.</p>
+<p class="text-size-medium">Lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that describes this part of the section in.</p>
+</div>
+</div>
+<div class="button-group is-center">
+<a class="button is-secondary is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+<a class="button is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-blog background-color-ivory">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="margin-bottom margin-large">
+<div class="text-align-center">
+<h2 class="heading-style-h2">Section title</h2>
+</div>
+</div>
+<div class="home-blog_list-wrapper">
+<div class="home-blog_list" role="list">
+<article class="home-blog_item" role="listitem">
+<div class="home-blog_image-wrapper"><img alt="" class="home-blog_image" loading="lazy" src="lib-image:portrait-support"/></div>
+<h3 class="heading-style-h5"><a class="home-blog_link" href="#">Card title that names this item</a></h3>
+<p class="text-size-regular text-color-muted">Before any detail about the organisation itself. Placeholder text that describes this part of the section in plain, friendly language so the reader knows.</p>
+</article>
+<article class="home-blog_item" role="listitem">
+<div class="home-blog_image-wrapper"><img alt="" class="home-blog_image" loading="lazy" src="lib-image:feature-laptop"/></div>
+<h3 class="heading-style-h5"><a class="home-blog_link" href="#">Card title that names this item</a></h3>
+<p class="text-size-regular text-color-muted">Placeholder text that describes this part of the section in plain, friendly language so the reader.</p>
+</article>
+<article class="home-blog_item" role="listitem">
+<div class="home-blog_image-wrapper"><img alt="" class="home-blog_image" loading="lazy" src="lib-image:landscape-dusk"/></div>
+<h3 class="heading-style-h5"><a class="home-blog_link" href="#">Card title that names this item</a></h3>
+<p class="text-size-regular text-color-muted">The section in plain, friendly language so the reader knows what to expect and what to do next. Replace it with.</p>
+</article>
+</div>
+</div>
+<div class="margin-top margin-large">
+<div class="button-group is-center">
+<a class="button is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section_home-cta background-color-navy">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-section-large">
+<div class="max-width-large align-center text-align-center">
+<div class="margin-bottom margin-small">
+<div class="text-style-tagline home-cta_tagline">The reader knows what to expect and what.</div>
+</div>
+<div class="margin-bottom margin-small">
+<h2 class="heading-style-h2">Section title</h2>
+</div>
+<div class="margin-bottom margin-medium">
+<p class="text-size-medium">What to do next. Replace it with your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text that describes this part of the section in plain, friendly.</p>
+</div>
+<div class="button-group is-center">
+<a class="button is-secondary is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+<a class="button is-alternate is-icon is-small" href="#">Button label<span aria-hidden="true" class="icon-embed-xsmall"><svg viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer_component">
+<div class="padding-global">
+<div class="container-large">
+<div class="padding-vertical padding-xxlarge">
+<div class="footer_top-wrapper">
+<div class="footer_left-wrapper max-width-small">
+<div class="margin-bottom margin-small">
+<a aria-label="Home" class="footer_logo-link" href="#">
+<img alt="Logo" class="footer_logo" height="128" loading="lazy" src="lib-image:logo-dark" width="128"/>
+</a>
+</div>
+<div class="margin-bottom margin-medium">
+<p class="footer_description text-size-small">Your own message, keep sentences short, and lead with the benefit for the visitor before any detail about the organisation itself. Placeholder text.</p>
+</div>
+<div class="footer_social-list">
+<a aria-label="Facebook" class="footer_social-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-facebook"></use></svg></span></a>
+<a aria-label="Instagram" class="footer_social-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-instagram"></use></svg></span></a>
+<a aria-label="YouTube" class="footer_social-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-youtube"></use></svg></span></a>
+<a aria-label="X" class="footer_social-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-x"></use></svg></span></a>
+<a aria-label="TikTok" class="footer_social-link" href="#"><span aria-hidden="true" class="icon-embed-small"><svg viewbox="0 0 24 24"><use href="#i-tiktok"></use></svg></span></a>
+</div>
+</div>
+<nav aria-label="Footer" class="footer_menu-wrapper">
+<div class="footer_link-list">
+<div class="margin-bottom margin-xsmall">
+<div class="footer_link-heading text-weight-semibold">Label</div>
+</div>
+<a class="footer_link" href="#">Nav link 35</a>
+<a class="footer_link" href="#">Nav link 36</a>
+<a class="footer_link" href="#">Nav link 37</a>
+<a class="footer_link" href="#">Nav link 38</a>
+<a class="footer_link" href="#">Nav link 39</a>
+<a class="footer_link" href="#">Nav link 40</a>
+<a class="footer_link" href="#">Nav link 41</a>
+</div>
+<div class="footer_link-list">
+<div class="margin-bottom margin-xsmall">
+<div class="footer_link-heading text-weight-semibold">Label</div>
+</div>
+<a class="footer_link" href="#">Nav link 42</a>
+<a class="footer_link" href="#">Nav link 43</a>
+</div>
+</nav>
+</div>
+<div class="margin-top margin-large">
+<div class="footer_bottom-wrapper padding-top padding-medium">
+<div class="footer_credit-text">© 2026 Company name. All rights reserved.</div>
+<div class="footer_legal-list">
+<a class="footer_legal-link" href="#">Link label</a>
+<a class="footer_legal-link" href="#">Link label</a>
+<a class="footer_legal-link" href="#">Link label</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<script src="js/navbar.js"></script>
+</body>
+</html>

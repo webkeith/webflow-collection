@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altitude: Medical &amp; emergency services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol><symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></symbol><symbol id="i-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5h16v16M9 21v-4h6v4M12 8v5M9.5 10.5h5"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></symbol><symbol id="i-social" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/></symbol></svg>
+<div class="page-wrapper">
+
+<header class="navbar2_component">
+  <div class="navbar2_announcement" role="region" aria-label="Announcement">
+    <div class="navbar2_ticker"><p class="navbar2_ticker-text">Announcement: short service update goes here. Call the 24/7 line for the fastest help.</p><p class="navbar2_ticker-text" aria-hidden="true">Announcement: short service update goes here. Call the 24/7 line for the fastest help.</p></div>
+  </div>
+  <div class="navbar2_bar">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="navbar2_container">
+          <a href="#" class="navbar2_logo" aria-label="Home"><svg viewBox="0 0 140 32" width="140" height="32" aria-hidden="true"><rect x="1" y="4" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20l5-9 5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="22" font-family="inherit" font-size="15" font-weight="700" fill="currentColor">Logo</text></svg></a>
+          <div class="navbar2_menu" id="navbar2-menu">
+            <div class="navbar2_links">
+          <div class="navbar2_dropdown">
+            <a href="#" class="navbar2_dropdown-toggle" aria-expanded="false" aria-controls="navbar2-dd-0"><span>Services</span><span class="navbar2_chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span></a>
+            <nav class="navbar2_dropdown-list" id="navbar2-dd-0" aria-label="Services"><a href="#" class="navbar2_dropdown-link">Service link one</a><a href="#" class="navbar2_dropdown-link">Service link two</a><a href="#" class="navbar2_dropdown-link">Service link three</a><a href="#" class="navbar2_dropdown-link">Service link four</a><a href="#" class="navbar2_dropdown-link">Service link five</a><a href="#" class="navbar2_dropdown-link">Service link six</a></nav>
+          </div>
+          <div class="navbar2_dropdown">
+            <a href="#" class="navbar2_dropdown-toggle" aria-expanded="false" aria-controls="navbar2-dd-1"><span>Patients & families</span><span class="navbar2_chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span></a>
+            <nav class="navbar2_dropdown-list" id="navbar2-dd-1" aria-label="Patients & families"><a href="#" class="navbar2_dropdown-link">Patients & familie link one</a><a href="#" class="navbar2_dropdown-link">Patients & familie link two</a><a href="#" class="navbar2_dropdown-link">Patients & familie link three</a></nav>
+          </div>
+          <div class="navbar2_dropdown">
+            <a href="#" class="navbar2_dropdown-toggle" aria-expanded="false" aria-controls="navbar2-dd-2"><span>Conditions</span><span class="navbar2_chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span></a>
+            <nav class="navbar2_dropdown-list" id="navbar2-dd-2" aria-label="Conditions"><a href="#" class="navbar2_dropdown-link">Condition link one</a><a href="#" class="navbar2_dropdown-link">Condition link two</a><a href="#" class="navbar2_dropdown-link">Condition link three</a><a href="#" class="navbar2_dropdown-link">Condition link four</a><a href="#" class="navbar2_dropdown-link">Condition link five</a><a href="#" class="navbar2_dropdown-link">Condition link six</a><a href="#" class="navbar2_dropdown-link">Condition link seven</a><a href="#" class="navbar2_dropdown-link">Condition link eight</a><a href="#" class="navbar2_dropdown-link">Condition link nine</a></nav>
+          </div>
+              <a href="#" class="navbar2_link">For professionals</a>
+              <a href="#" class="navbar2_link">Coverage</a>
+              <a href="#" class="navbar2_link">Contact</a>
+              <a href="#" class="navbar2_link">Blog</a>
+            </div>
+          </div>
+          <div class="navbar2_actions">
+            <div class="navbar2_phone"><span class="phone-block_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span></span><div><p class="phone-block_label">Available 24/7</p><a href="tel:+10000000000" class="phone-block_number">(000) 000-0000</a></div></div>
+            <a href="tel:+10000000000" class="button is-accent is-small"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>Call now</span></a>
+            <a href="#" class="navbar2_menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar2-menu"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar2_callbar">
+    <a href="tel:+10000000000" class="button is-accent is-small">Call now</a>
+    <a href="#" class="button is-secondary is-small" data-callback-open>Request callback</a>
+  </div>
+</header><main class="main-wrapper">
+<section class="section_header5">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="header5_component">
+        <div class="header5_content">
+          <p class="text-style-tagline is-accent">Hero tagline</p>
+          <h1 class="heading-style-h1">Hero headline that reassures and states the outcome</h1>
+          <p class="text-size-medium text-style-muted">Hero description: who you help, how fast and where, in one or two calm, specific sentences.</p>
+          <div class="header5_actions">
+            <a href="tel:+10000000000" class="button is-accent is-large"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>Call for immediate help</span></a>
+            <div class="phone-block"><span class="phone-block_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span></span><div><p class="phone-block_label">Available 24/7</p><a href="tel:+10000000000" class="phone-block_number">(000) 000-0000</a></div></div>
+          </div>
+          <p class="header5_alt text-size-small">Can't call right now? <a href="#" class="text-link" data-callback-open>Request a call back</a></p>
+        </div>
+        <div class="header5_collage">
+          <img src="lib-image:aircraft-exterior" alt="Medical aircraft on the tarmac at dusk" class="header5_image is-main" loading="eager">
+          <img src="lib-image:medical-crew" alt="Clinical team preparing a patient for transport" class="header5_image is-top" loading="lazy">
+          <img src="lib-image:patient-care" alt="Nurse caring for a patient on board" class="header5_image is-bottom" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="header5_reviews">
+    <div class="padding-global"><div class="container-large"><div class="header5_reviews-inner">
+      <div class="rating"><p class="rating_value">4.9</p><div><div class="rating_stars" aria-hidden="true"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div><p class="text-size-small text-style-muted">Average from 000+ reviews</p></div></div>
+      <div class="marquee" aria-label="Patient reviews"><div class="marquee_track"><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">A</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">B</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">C</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">D</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">E</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">F</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div></div><div class="marquee_track" aria-hidden="true"><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">A</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">B</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">C</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">D</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">E</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">F</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div></div></div>
+    </div></div></div>
+  </div>
+</section>
+<section class="section_cta2">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="cta2_component">
+        <div class="cta2_content">
+          <h2 class="heading-style-h3">Call-to-action headline for immediate help</h2>
+          <div class="phone-block is-dark"><span class="phone-block_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span></span><div><p class="phone-block_label">Available 24/7</p><a href="tel:+10000000000" class="phone-block_number">(000) 000-0000</a></div></div>
+        </div>
+        <div class="button-group"><a href="tel:+10000000000" class="button is-accent">Call now</a><a href="#" class="button is-inverse" data-callback-open>Request callback</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_feature9">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="section-header is-center">
+          <p class="text-style-tagline is-accent">Why choose us</p>
+          <h2 class="heading-style-h2">Trust and safety headline</h2>
+          <p class="text-size-medium text-style-muted">Short introduction to certifications, experience and care standards.</p>
+        </div>
+        <div class="feature9_list">
+          <div class="feature9_item">
+            <span class="feature9_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span></span>
+            <h3 class="heading-style-h6">Feature title one</h3>
+            <p class="text-style-muted">Feature description in one or two short sentences.</p>
+          </div>
+          <div class="feature9_item">
+            <span class="feature9_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></span>
+            <h3 class="heading-style-h6">Feature title two</h3>
+            <p class="text-style-muted">Feature description in one or two short sentences.</p>
+          </div>
+          <div class="feature9_item">
+            <span class="feature9_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span></span>
+            <h3 class="heading-style-h6">Feature title three</h3>
+            <p class="text-style-muted">Feature description in one or two short sentences.</p>
+          </div>
+          <div class="feature9_item">
+            <span class="feature9_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
+            <h3 class="heading-style-h6">Feature title four</h3>
+            <p class="text-style-muted">Feature description in one or two short sentences.</p>
+          </div>
+          <div class="feature9_item">
+            <span class="feature9_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span>
+            <h3 class="heading-style-h6">Feature title five</h3>
+            <p class="text-style-muted">Feature description in one or two short sentences.</p>
+          </div>
+          <div class="feature9_item">
+            <span class="feature9_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span></span>
+            <h3 class="heading-style-h6">Feature title six</h3>
+            <p class="text-style-muted">Feature description in one or two short sentences.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_process4">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="section-header is-center">
+          <p class="text-style-tagline is-accent">How it works</p>
+          <h2 class="heading-style-h2">Process headline</h2>
+          <p class="text-size-medium text-style-muted">Typical timeline or readiness statement.</p>
+        </div>
+        <ol class="process4_list">
+          <li class="process4_item">
+            <p class="process4_label">Step <span class="process4_number">01</span></p>
+            <h3 class="heading-style-h5">Step heading one</h3>
+            <p class="text-style-muted">Step description: what happens and who handles it.</p>
+            <span class="process4_arrow"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+          </li>
+          <li class="process4_item">
+            <p class="process4_label">Step <span class="process4_number">02</span></p>
+            <h3 class="heading-style-h5">Step heading two</h3>
+            <p class="text-style-muted">Step description: what happens and who handles it.</p>
+            <span class="process4_arrow"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+          </li>
+          <li class="process4_item">
+            <p class="process4_label">Step <span class="process4_number">03</span></p>
+            <h3 class="heading-style-h5">Step heading three</h3>
+            <p class="text-style-muted">Step description: what happens and who handles it.</p>
+            
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_feature10">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="section-header is-center">
+          <p class="text-style-tagline is-accent">What's included</p>
+          <h2 class="heading-style-h2">One call, everything coordinated</h2>
+          <p class="text-size-medium text-style-muted">Short description of the end-to-end service.</p>
+        </div>
+        <div class="feature10_list">
+          <div class="feature10_card">
+            <span class="feature10_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-route"/></svg></span></span>
+            <h3 class="heading-style-h6">Service included one</h3>
+            <p class="text-size-small text-style-muted">What the team handles for the family at this step.</p>
+          </div>
+          <div class="feature10_card">
+            <span class="feature10_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
+            <h3 class="heading-style-h6">Service included two</h3>
+            <p class="text-size-small text-style-muted">What the team handles for the family at this step.</p>
+          </div>
+          <div class="feature10_card">
+            <span class="feature10_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-hospital"/></svg></span></span>
+            <h3 class="heading-style-h6">Service included three</h3>
+            <p class="text-size-small text-style-muted">What the team handles for the family at this step.</p>
+          </div>
+          <div class="feature10_card">
+            <span class="feature10_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span></span>
+            <h3 class="heading-style-h6">Service included four</h3>
+            <p class="text-size-small text-style-muted">What the team handles for the family at this step.</p>
+          </div>
+          <div class="feature10_card">
+            <span class="feature10_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span></span>
+            <h3 class="heading-style-h6">Service included five</h3>
+            <p class="text-size-small text-style-muted">What the team handles for the family at this step.</p>
+          </div>
+          <div class="feature10_card">
+            <span class="feature10_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span></span>
+            <h3 class="heading-style-h6">Service included six</h3>
+            <p class="text-size-small text-style-muted">What the team handles for the family at this step.</p>
+          </div>
+        </div>
+        <div class="feature10_footer">
+          <div class="button-group"><a href="#" class="button is-secondary" data-callback-open>Request callback</a><a href="tel:+10000000000" class="button is-accent">Start with a call</a></div>
+          <div class="phone-block"><span class="phone-block_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span></span><div><p class="phone-block_label">Available 24/7</p><a href="tel:+10000000000" class="phone-block_number">(000) 000-0000</a></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_layout4">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="layout4_component">
+          <img src="lib-image:medical-crew" alt="Clinical team transferring a patient from ambulance to aircraft" class="layout4_image" loading="lazy">
+          <div class="layout4_content">
+            <p class="text-style-tagline is-accent">Tagline</p>
+            <h2 class="heading-style-h2">Empathy headline for families</h2>
+            <p class="text-size-medium text-style-muted">Acknowledge the situation and explain how the team supports the family.</p>
+            <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Reassuring benefit statement</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Reassuring benefit statement</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Reassuring benefit statement</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Reassuring benefit statement</span></li></ul>
+            <a href="tel:+10000000000" class="button is-accent"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>Call now</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_stats3">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="stats3_component">
+          <h2 class="heading-style-h3">Scale and reach headline</h2>
+          <div class="stats3_list"><div class="stats3_item"><p class="stats3_value">00,000+</p><p class="stats3_label">Stat label</p></div><div class="stats3_item"><p class="stats3_value">50</p><p class="stats3_label">Stat label</p></div><div class="stats3_item"><p class="stats3_value">40+</p><p class="stats3_label">Stat label</p></div><div class="stats3_item"><p class="stats3_value">0,000+</p><p class="stats3_label">Stat label</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_layout5">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="layout5_component">
+          <div class="layout5_content">
+            <span class="layout5_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span></span>
+            <h2 class="heading-style-h2">Insurance or coverage headline</h2>
+            <p class="text-size-medium text-style-muted">Explain that the team checks benefits and handles authorisation.</p>
+            <a href="tel:+10000000000" class="layout5_button"><span>Call to check your coverage</span><span class="layout5_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span></a>
+            <p class="text-size-small text-style-muted">No obligation. Short reassurance note.</p>
+          </div>
+          <div class="layout5_media">
+            <img src="lib-image:patient-care" alt="Nurse checking on a patient during transport" class="layout5_image" loading="lazy">
+            <div class="layout5_card">
+              <p class="text-weight-semibold">Our specialists will:</p>
+              <ul class="check-list is-compact"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Specialist task</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Specialist task</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Specialist task</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Specialist task</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Specialist task</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_testimonial3">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="testimonial3_header">
+          <div>
+            <p class="text-style-tagline is-accent">Reviews</p>
+            <h2 class="heading-style-h2">Families trust us when it matters most</h2>
+          </div>
+          <div class="rating"><p class="rating_value">4.9</p><div><div class="rating_stars" aria-hidden="true"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div><p class="text-size-small text-style-muted">Average from 000+ reviews</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee is-section" aria-label="Patient reviews"><div class="marquee_track"><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">A</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">B</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">C</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">D</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">E</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">F</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">G</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">H</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div></div><div class="marquee_track" aria-hidden="true"><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">A</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">B</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">C</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">D</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">E</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">F</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">G</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div><div class="review_card">
+              <div class="review_stars" aria-label="5 out of 5 stars"><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span class="review_star" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></div>
+              <p class="review_quote">"Short review quote from a patient or family member goes here."</p>
+              <div class="review_author"><span class="review_avatar" aria-hidden="true">H</span><div><p class="text-weight-semibold text-size-small">Reviewer name</p><p class="text-size-tiny text-style-muted">Date of review</p></div></div>
+            </div></div></div>
+  <div class="padding-global"><div class="container-large"><div class="testimonial3_footer">
+    <a href="#" class="button is-link">More patient stories <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+    <a href="tel:+10000000000" class="button is-accent">Call for immediate help</a>
+  </div></div></div>
+</section>
+<section class="section_layout6">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="section-header">
+          <p class="text-style-tagline is-accent">Conditions</p>
+          <h2 class="heading-style-h2">Conditions we help with</h2>
+          <p class="text-size-medium text-style-muted">Short introduction to the patient types and specialties covered.</p>
+        </div>
+        <div class="layout6_component">
+          <div class="layout6_tabs" role="tablist" aria-label="Conditions"><a href="#layout6-pane-0" class="layout6_tab is-active" role="tab" id="layout6-tab-0" aria-controls="layout6-pane-0" aria-selected="true"><span>Condition one</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a><a href="#layout6-pane-1" class="layout6_tab" role="tab" id="layout6-tab-1" aria-controls="layout6-pane-1" aria-selected="false"><span>Condition two</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a><a href="#layout6-pane-2" class="layout6_tab" role="tab" id="layout6-tab-2" aria-controls="layout6-pane-2" aria-selected="false"><span>Condition three</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a><a href="#layout6-pane-3" class="layout6_tab" role="tab" id="layout6-tab-3" aria-controls="layout6-pane-3" aria-selected="false"><span>Condition four</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a><a href="#layout6-pane-4" class="layout6_tab" role="tab" id="layout6-tab-4" aria-controls="layout6-pane-4" aria-selected="false"><span>Condition five</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a><a href="#layout6-pane-5" class="layout6_tab" role="tab" id="layout6-tab-5" aria-controls="layout6-pane-5" aria-selected="false"><span>Condition six</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a></div>
+          <div class="layout6_panes">
+            <div class="layout6_pane" role="tabpanel" id="layout6-pane-0" aria-labelledby="layout6-tab-0">
+              <div class="layout6_pane-content">
+                <h3 class="heading-style-h4">Condition one</h3>
+                <p class="text-style-muted">Condition description: how the team supports this type of patient during transport.</p>
+                <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li></ul>
+                <div class="button-group"><a href="#" class="button is-secondary is-small">Learn more</a><a href="tel:+10000000000" class="button is-accent is-small">Call now</a></div>
+              </div>
+              <img src="lib-image:patient-care" alt="Photo illustrating care for this condition" class="layout6_image" loading="lazy">
+            </div>
+            <div class="layout6_pane" role="tabpanel" id="layout6-pane-1" aria-labelledby="layout6-tab-1">
+              <div class="layout6_pane-content">
+                <h3 class="heading-style-h4">Condition two</h3>
+                <p class="text-style-muted">Condition description: how the team supports this type of patient during transport.</p>
+                <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li></ul>
+                <div class="button-group"><a href="#" class="button is-secondary is-small">Learn more</a><a href="tel:+10000000000" class="button is-accent is-small">Call now</a></div>
+              </div>
+              <img src="lib-image:medical-crew" alt="Photo illustrating care for this condition" class="layout6_image" loading="lazy">
+            </div>
+            <div class="layout6_pane" role="tabpanel" id="layout6-pane-2" aria-labelledby="layout6-tab-2">
+              <div class="layout6_pane-content">
+                <h3 class="heading-style-h4">Condition three</h3>
+                <p class="text-style-muted">Condition description: how the team supports this type of patient during transport.</p>
+                <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li></ul>
+                <div class="button-group"><a href="#" class="button is-secondary is-small">Learn more</a><a href="tel:+10000000000" class="button is-accent is-small">Call now</a></div>
+              </div>
+              <img src="lib-image:aircraft-exterior" alt="Photo illustrating care for this condition" class="layout6_image" loading="lazy">
+            </div>
+            <div class="layout6_pane" role="tabpanel" id="layout6-pane-3" aria-labelledby="layout6-tab-3">
+              <div class="layout6_pane-content">
+                <h3 class="heading-style-h4">Condition four</h3>
+                <p class="text-style-muted">Condition description: how the team supports this type of patient during transport.</p>
+                <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li></ul>
+                <div class="button-group"><a href="#" class="button is-secondary is-small">Learn more</a><a href="tel:+10000000000" class="button is-accent is-small">Call now</a></div>
+              </div>
+              <img src="lib-image:patient-care" alt="Photo illustrating care for this condition" class="layout6_image" loading="lazy">
+            </div>
+            <div class="layout6_pane" role="tabpanel" id="layout6-pane-4" aria-labelledby="layout6-tab-4">
+              <div class="layout6_pane-content">
+                <h3 class="heading-style-h4">Condition five</h3>
+                <p class="text-style-muted">Condition description: how the team supports this type of patient during transport.</p>
+                <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li></ul>
+                <div class="button-group"><a href="#" class="button is-secondary is-small">Learn more</a><a href="tel:+10000000000" class="button is-accent is-small">Call now</a></div>
+              </div>
+              <img src="lib-image:medical-crew" alt="Photo illustrating care for this condition" class="layout6_image" loading="lazy">
+            </div>
+            <div class="layout6_pane" role="tabpanel" id="layout6-pane-5" aria-labelledby="layout6-tab-5">
+              <div class="layout6_pane-content">
+                <h3 class="heading-style-h4">Condition six</h3>
+                <p class="text-style-muted">Condition description: how the team supports this type of patient during transport.</p>
+                <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Care capability</span></li></ul>
+                <div class="button-group"><a href="#" class="button is-secondary is-small">Learn more</a><a href="tel:+10000000000" class="button is-accent is-small">Call now</a></div>
+              </div>
+              <img src="lib-image:aircraft-exterior" alt="Photo illustrating care for this condition" class="layout6_image" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="layout6_script" data-wf-embed><script>(function(){var s=document.currentScript.closest('.section_layout6');if(!s)return;var tabs=[].slice.call(s.querySelectorAll('[role=tab]')),panes=[].slice.call(s.querySelectorAll('[role=tabpanel]'));s.classList.add('is-js');function show(i,f){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('is-active',on);panes[j].hidden=!on});if(f)tabs[i].focus()}tabs.forEach(function(t,i){t.addEventListener('click',function(e){e.preventDefault();show(i)});t.addEventListener('keydown',function(e){var k=e.key,n=tabs.length;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();show((i+1)%n,1)}if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();show((i-1+n)%n,1)}})});show(0)})();</script></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_faq4">
+  <div class="padding-global">
+    <div class="container-medium">
+      <div class="padding-section-large">
+        <div class="section-header is-center">
+          <h2 class="heading-style-h2">Frequently asked questions</h2>
+          <p class="text-style-muted">Optional intro: our team is available 24/7 for anything not covered here.</p>
+        </div>
+        <div class="faq4_list">
+          <div class="faq4_item">
+            <div class="faq4_question"><h3 class="heading-style-h6">Frequently asked question one?</h3><span class="faq4_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+            <div class="faq4_answer"><p class="text-style-muted">Answer to the question in two or three plain sentences. Point to the phone line when a conversation is faster.</p></div>
+          </div>
+          <div class="faq4_item">
+            <div class="faq4_question"><h3 class="heading-style-h6">Frequently asked question two?</h3><span class="faq4_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+            <div class="faq4_answer"><p class="text-style-muted">Answer to the question in two or three plain sentences. Point to the phone line when a conversation is faster.</p></div>
+          </div>
+          <div class="faq4_item">
+            <div class="faq4_question"><h3 class="heading-style-h6">Frequently asked question three?</h3><span class="faq4_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+            <div class="faq4_answer"><p class="text-style-muted">Answer to the question in two or three plain sentences. Point to the phone line when a conversation is faster.</p></div>
+          </div>
+          <div class="faq4_item">
+            <div class="faq4_question"><h3 class="heading-style-h6">Frequently asked question four?</h3><span class="faq4_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+            <div class="faq4_answer"><p class="text-style-muted">Answer to the question in two or three plain sentences. Point to the phone line when a conversation is faster.</p></div>
+          </div>
+          <div class="faq4_item">
+            <div class="faq4_question"><h3 class="heading-style-h6">Frequently asked question five?</h3><span class="faq4_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+            <div class="faq4_answer"><p class="text-style-muted">Answer to the question in two or three plain sentences. Point to the phone line when a conversation is faster.</p></div>
+          </div>
+          <div class="faq4_item">
+            <div class="faq4_question"><h3 class="heading-style-h6">Frequently asked question six?</h3><span class="faq4_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+            <div class="faq4_answer"><p class="text-style-muted">Answer to the question in two or three plain sentences. Point to the phone line when a conversation is faster.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_contact4">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="contact4_component">
+          <img src="lib-image:city-skyline" alt="" class="contact4_bg" loading="lazy">
+          <div class="contact4_content">
+            <span class="contact4_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span></span>
+            <h2 class="heading-style-h2">Closing headline: you don't have to do this alone</h2>
+            <p class="text-size-medium">Short reassurance: the team is available around the clock to review the situation and explain options.</p>
+            <a href="tel:+10000000000" class="button is-accent is-large"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>Call for immediate help</span></a>
+            <div class="phone-block is-dark"><span class="phone-block_icon"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span></span><div><p class="phone-block_label">Available 24/7</p><a href="tel:+10000000000" class="phone-block_number">(000) 000-0000</a></div></div>
+          </div>
+          <div class="contact4_card">
+            <h3 class="heading-style-h5">Request a call &amp; information</h3>
+            <div class="contact4_form" data-wf-embed><form action="#" method="post"><div class="form_grid">
+<div class="form_field"><label class="form_label" for="c4-first">First name *</label><input class="form_input" id="c4-first" name="first" type="text" autocomplete="given-name" required></div>
+<div class="form_field"><label class="form_label" for="c4-last">Last name *</label><input class="form_input" id="c4-last" name="last" type="text" autocomplete="family-name" required></div>
+<div class="form_field"><label class="form_label" for="c4-email">Email *</label><input class="form_input" id="c4-email" name="email" type="email" autocomplete="email" required></div>
+<div class="form_field"><label class="form_label" for="c4-phone">Phone *</label><input class="form_input" id="c4-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="form_field is-full"><label class="form_label" for="c4-msg">Diagnosis or reason for transport</label><textarea class="form_input is-textarea" id="c4-msg" name="message" rows="3"></textarea></div>
+<div class="form_field is-full"><button class="form_button" type="submit">Request a call</button><p class="form_note">Short privacy note. We only use these details to contact you.</p></div>
+</div></form></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_blog4">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="section-header is-center">
+          <h2 class="heading-style-h2">Follow us on social media</h2>
+          <p class="text-style-muted">Short line about the stories shared on social channels.</p>
+        </div>
+        <div class="blog4_list">
+          <a href="#" class="blog4_card">
+            <div class="blog4_image-wrapper"><img src="lib-image:aircraft-exterior" alt="Social post photo" class="blog4_image" loading="lazy"></div>
+            <p class="text-size-small">Social post caption preview goes here…</p>
+            <div class="blog4_meta"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><span>000</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span>00</span></div>
+          </a>
+          <a href="#" class="blog4_card">
+            <div class="blog4_image-wrapper"><img src="lib-image:medical-crew" alt="Social post photo" class="blog4_image" loading="lazy"></div>
+            <p class="text-size-small">Social post caption preview goes here…</p>
+            <div class="blog4_meta"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><span>000</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span>00</span></div>
+          </a>
+          <a href="#" class="blog4_card">
+            <div class="blog4_image-wrapper"><img src="lib-image:patient-care" alt="Social post photo" class="blog4_image" loading="lazy"></div>
+            <p class="text-size-small">Social post caption preview goes here…</p>
+            <div class="blog4_meta"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><span>000</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span>00</span></div>
+          </a>
+          <a href="#" class="blog4_card">
+            <div class="blog4_image-wrapper"><img src="lib-image:city-skyline" alt="Social post photo" class="blog4_image" loading="lazy"></div>
+            <p class="text-size-small">Social post caption preview goes here…</p>
+            <div class="blog4_meta"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><span>000</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span>00</span></div>
+          </a>
+        </div>
+        <div class="blog4_footer"><a href="#" class="button is-secondary">Follow us <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a><div class="blog4_socials"><a href="#" class="blog4_social" aria-label="Social profile 1"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a><a href="#" class="blog4_social" aria-label="Social profile 2"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a><a href="#" class="blog4_social" aria-label="Social profile 3"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_header6">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="header6_component">
+          <div class="header6_content">
+            <p class="text-style-tagline is-accent">Page tagline</p>
+            <h1 class="heading-style-h2">Service page headline goes here</h1>
+            <p class="text-size-medium text-style-muted">Service description: what this service is, who it is for, and what the visitor should do next.</p>
+            <p class="text-style-muted">Optional second paragraph with supporting detail about coordination, coverage or insurance.</p>
+            <div class="button-group"><a href="tel:+10000000000" class="button is-accent">Call us today</a><a href="#" class="button is-secondary">Request a quote</a></div>
+          </div>
+          <div class="header6_media">
+            <img src="lib-image:patient-care" alt="Clinical team caring for a patient" class="header6_image is-main" loading="lazy">
+            <img src="lib-image:aircraft-exterior" alt="Medical aircraft ready for departure" class="header6_image is-overlap" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_layout7">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="layout7_list">
+          <div class="layout7_row">
+            <div class="layout7_media"><img src="lib-image:aircraft-exterior" alt="Medical aircraft interior prepared for a patient" class="layout7_image" loading="lazy"></div>
+            <div class="layout7_content">
+              <h3 class="heading-style-h3">Content row heading one</h3>
+              <p class="text-style-muted">Rich-text paragraph explaining the topic in plain language. Link to <a href="#" class="text-link">a related page</a> where helpful.</p>
+              <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Key point for this topic</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Key point for this topic</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Key point for this topic</span></li></ul>
+              <a href="tel:+10000000000" class="button is-link">Call us today <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            </div>
+          </div>
+          <div class="layout7_row is-reversed">
+            <div class="layout7_media is-stacked"><img src="lib-image:medical-crew" alt="Clinical crew at work" class="layout7_image" loading="lazy"><span class="layout7_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span><span>Award or accreditation label</span></span></div>
+            <div class="layout7_content">
+              <h3 class="heading-style-h3">Content row heading two</h3>
+              <p class="text-style-muted">Rich-text paragraph explaining the topic in plain language. Link to <a href="#" class="text-link">a related page</a> where helpful.</p>
+              <ul class="check-list"><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Key point for this topic</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Key point for this topic</span></li><li class="check-list_item"><span class="check-list_icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span>Key point for this topic</span></li></ul>
+              <a href="tel:+10000000000" class="button is-link">Call us today <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            </div>
+          </div>
+          <div class="layout7_row">
+            <div class="layout7_media"><img src="lib-image:aircraft-exterior" alt="Medical aircraft interior prepared for a patient" class="layout7_image" loading="lazy"></div>
+            <div class="layout7_content">
+              <h3 class="heading-style-h3">Content row heading three</h3>
+              <p class="text-style-muted">Rich-text paragraph explaining the topic in plain language. Link to <a href="#" class="text-link">a related page</a> where helpful.</p>
+              
+              <a href="tel:+10000000000" class="button is-link">Call us today <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_logo3">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="section-header is-center"><h2 class="heading-style-h3">Certifications and accreditations</h2></div>
+        <div class="logo3_list"><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name one</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name two</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name three</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name four</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name five</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name six</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name seven</h3></div><div class="logo3_item"><span class="logo3_badge"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-badge"/></svg></span></span><h3 class="heading-style-h6">Certification name eight</h3></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_contact5">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="contact5_component">
+          <div class="contact5_content">
+            <h2 class="heading-style-h2">Contact section headline</h2>
+            <p class="text-size-medium text-style-muted">Explain response times and when to call instead of filling in the form.</p>
+            <div class="contact5_details"><a href="tel:+10000000000" class="contact5_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span><span class="contact5_detail-label">Toll-free</span><span class="contact5_detail-value">(000) 000-0000</span></span></a><a href="tel:+10000000000" class="contact5_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span><span class="contact5_detail-label">International</span><span class="contact5_detail-value">(000) 000-0000</span></span></a><a href="#" class="contact5_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><span><span class="contact5_detail-label">Fax</span><span class="contact5_detail-value">(000) 000-0000</span></span></a><a href="#" class="contact5_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span><span class="contact5_detail-label">Address</span><span class="contact5_detail-value">Street address, City, ST 00000</span></span></a><a href="mailto:email@example.com" class="contact5_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></span><span><span class="contact5_detail-label">Media contact</span><span class="contact5_detail-value">email@example.com</span></span></a></div>
+          </div>
+          <div class="contact5_card">
+            <h3 class="heading-style-h5">Contact form heading</h3>
+            <p class="text-size-small text-style-muted">Fill out this form and the team will contact you promptly.</p>
+            <div class="contact5_form" data-wf-embed><form action="#" method="post"><div class="form_grid">
+<div class="form_field"><label class="form_label" for="c5-first">First name *</label><input class="form_input" id="c5-first" name="first" type="text" autocomplete="given-name" required></div>
+<div class="form_field"><label class="form_label" for="c5-last">Last name *</label><input class="form_input" id="c5-last" name="last" type="text" autocomplete="family-name" required></div>
+<div class="form_field"><label class="form_label" for="c5-email">Email *</label><input class="form_input" id="c5-email" name="email" type="email" autocomplete="email" required></div>
+<div class="form_field"><label class="form_label" for="c5-phone">Phone *</label><input class="form_input" id="c5-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="form_field is-full"><label class="form_label" for="c5-msg">Message</label><textarea class="form_input is-textarea" id="c5-msg" name="message" rows="3"></textarea></div>
+<div class="form_field is-full"><button class="form_button" type="submit">Send message</button><p class="form_note">Short privacy note. We only use these details to contact you.</p></div>
+</div></form></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_blog5">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="blog5_list">
+          <a href="#" class="blog5_card">
+            <div class="blog5_image-wrapper"><img src="lib-image:patient-care" alt="Patient story cover photo" class="blog5_image" loading="lazy"></div>
+            <div class="blog5_content">
+              <h2 class="heading-style-h4">Patient story name one</h2>
+              <p class="text-style-muted">Story excerpt: the situation, the challenge and how the journey ended, in two or three sentences.</p>
+              <span class="button is-link">Read the story <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+            </div>
+          </a>
+          <a href="#" class="blog5_card">
+            <div class="blog5_image-wrapper"><img src="lib-image:medical-crew" alt="Patient story cover photo" class="blog5_image" loading="lazy"></div>
+            <div class="blog5_content">
+              <h2 class="heading-style-h4">Patient story name two</h2>
+              <p class="text-style-muted">Story excerpt: the situation, the challenge and how the journey ended, in two or three sentences.</p>
+              <span class="button is-link">Read the story <span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_layout8">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="layout8_component">
+          <div class="layout8_intro">
+            <p class="text-style-tagline is-accent">Coverage</p>
+            <h2 class="heading-style-h2">Coverage area headline</h2>
+            <p class="text-size-medium text-style-muted">Explain the service area and how to find a local page.</p>
+          </div>
+          <nav class="layout8_map" aria-label="Regions served"><a href="#" class="layout8_tile" aria-label="Region 1">R1</a><a href="#" class="layout8_tile" aria-label="Region 2">R2</a><a href="#" class="layout8_tile" aria-label="Region 3">R3</a><a href="#" class="layout8_tile" aria-label="Region 4">R4</a><a href="#" class="layout8_tile" aria-label="Region 5">R5</a><a href="#" class="layout8_tile" aria-label="Region 6">R6</a><a href="#" class="layout8_tile" aria-label="Region 7">R7</a><a href="#" class="layout8_tile" aria-label="Region 8">R8</a><a href="#" class="layout8_tile" aria-label="Region 9">R9</a><a href="#" class="layout8_tile" aria-label="Region 10">R10</a><a href="#" class="layout8_tile" aria-label="Region 11">R11</a><a href="#" class="layout8_tile" aria-label="Region 12">R12</a><a href="#" class="layout8_tile" aria-label="Region 13">R13</a><a href="#" class="layout8_tile" aria-label="Region 14">R14</a><a href="#" class="layout8_tile" aria-label="Region 15">R15</a><a href="#" class="layout8_tile" aria-label="Region 16">R16</a><a href="#" class="layout8_tile" aria-label="Region 17">R17</a><a href="#" class="layout8_tile" aria-label="Region 18">R18</a><a href="#" class="layout8_tile" aria-label="Region 19">R19</a><a href="#" class="layout8_tile" aria-label="Region 20">R20</a><a href="#" class="layout8_tile" aria-label="Region 21">R21</a><a href="#" class="layout8_tile" aria-label="Region 22">R22</a><a href="#" class="layout8_tile" aria-label="Region 23">R23</a><a href="#" class="layout8_tile" aria-label="Region 24">R24</a><a href="#" class="layout8_tile" aria-label="Region 25">R25</a><a href="#" class="layout8_tile" aria-label="Region 26">R26</a><a href="#" class="layout8_tile" aria-label="Region 27">R27</a><a href="#" class="layout8_tile" aria-label="Region 28">R28</a><a href="#" class="layout8_tile" aria-label="Region 29">R29</a><a href="#" class="layout8_tile" aria-label="Region 30">R30</a><a href="#" class="layout8_tile" aria-label="Region 31">R31</a><a href="#" class="layout8_tile" aria-label="Region 32">R32</a><a href="#" class="layout8_tile" aria-label="Region 33">R33</a><a href="#" class="layout8_tile" aria-label="Region 34">R34</a><a href="#" class="layout8_tile" aria-label="Region 35">R35</a><a href="#" class="layout8_tile" aria-label="Region 36">R36</a></nav>
+        </div>
+        <div class="layout8_cities">
+          <h3 class="heading-style-h5">Locations by city</h3>
+          <nav class="layout8_city-list" aria-label="Cities served"><a href="#" class="layout8_city">City name 1</a><a href="#" class="layout8_city">City name 2</a><a href="#" class="layout8_city">City name 3</a><a href="#" class="layout8_city">City name 4</a><a href="#" class="layout8_city">City name 5</a><a href="#" class="layout8_city">City name 6</a><a href="#" class="layout8_city">City name 7</a><a href="#" class="layout8_city">City name 8</a><a href="#" class="layout8_city">City name 9</a><a href="#" class="layout8_city">City name 10</a><a href="#" class="layout8_city">City name 11</a><a href="#" class="layout8_city">City name 12</a><a href="#" class="layout8_city">City name 13</a><a href="#" class="layout8_city">City name 14</a><a href="#" class="layout8_city">City name 15</a><a href="#" class="layout8_city">City name 16</a></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_layout9">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="section-header">
+          <h2 class="heading-style-h3">Directory heading (airports, hospitals)</h2>
+          <p class="text-style-muted">Short note on how this list is used.</p>
+        </div>
+        <div class="layout9_list">
+          <div class="layout9_card">
+            <h3 class="heading-style-h6">Facility name one</h3>
+            <p class="text-size-small text-style-muted">Short description of the facility and why it matters for transfers.</p>
+            <a href="#" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+            <a href="tel:+10000000000" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+          </div>
+          <div class="layout9_card">
+            <h3 class="heading-style-h6">Facility name two</h3>
+            <p class="text-size-small text-style-muted">Short description of the facility and why it matters for transfers.</p>
+            <a href="#" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+            <a href="tel:+10000000000" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+          </div>
+          <div class="layout9_card">
+            <h3 class="heading-style-h6">Facility name three</h3>
+            <p class="text-size-small text-style-muted">Short description of the facility and why it matters for transfers.</p>
+            <a href="#" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+            <a href="tel:+10000000000" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+          </div>
+          <div class="layout9_card">
+            <h3 class="heading-style-h6">Facility name four</h3>
+            <p class="text-size-small text-style-muted">Short description of the facility and why it matters for transfers.</p>
+            <a href="#" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+            <a href="tel:+10000000000" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+          </div>
+          <div class="layout9_card">
+            <h3 class="heading-style-h6">Facility name five</h3>
+            <p class="text-size-small text-style-muted">Short description of the facility and why it matters for transfers.</p>
+            <a href="#" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+            <a href="tel:+10000000000" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+          </div>
+          <div class="layout9_card">
+            <h3 class="heading-style-h6">Facility name six</h3>
+            <p class="text-size-small text-style-muted">Short description of the facility and why it matters for transfers.</p>
+            <a href="#" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+            <a href="tel:+10000000000" class="layout9_detail"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_cta3">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="cta3_component">
+          <div class="cta3_content">
+            <h2 class="heading-style-h3">Closing headline for professionals or families</h2>
+            <p class="text-style-muted">One supporting sentence about what happens after they reach out.</p>
+            <a href="#" class="button is-primary">Arrange a transport</a>
+          </div>
+          <img src="lib-image:medical-crew" alt="Clinical team loading a stretcher into an aircraft" class="cta3_image" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_contact6">
+  <div class="padding-global">
+    <div class="contact6_dialog">
+      <a href="#" class="contact6_close" aria-label="Close"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></span></a>
+      <div class="contact6_intro">
+        <h2 class="heading-style-h4" id="contact6-title">Popup headline: request a call back</h2>
+        <p class="text-size-small text-style-muted">Short line: prefer to talk now? Call the 24/7 line.</p>
+        <a href="tel:+10000000000" class="button is-accent is-small"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>Call now</span></a>
+      </div>
+      <div class="contact6_form" data-wf-embed><form action="#" method="post"><div class="form_grid">
+<div class="form_field"><label class="form_label" for="c6-first">First name *</label><input class="form_input" id="c6-first" name="first" type="text" autocomplete="given-name" required></div>
+<div class="form_field"><label class="form_label" for="c6-last">Last name *</label><input class="form_input" id="c6-last" name="last" type="text" autocomplete="family-name" required></div>
+<div class="form_field"><label class="form_label" for="c6-email">Email *</label><input class="form_input" id="c6-email" name="email" type="email" autocomplete="email" required></div>
+<div class="form_field"><label class="form_label" for="c6-phone">Phone *</label><input class="form_input" id="c6-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="form_field is-full"><label class="form_label" for="c6-msg">Diagnosis or reason for transport</label><textarea class="form_input is-textarea" id="c6-msg" name="message" rows="3"></textarea></div>
+<div class="form_field is-full"><button class="form_button" type="submit">Request a call</button><p class="form_note">Short privacy note. We only use these details to contact you.</p></div>
+</div></form></div>
+      <div class="contact6_script" data-wf-embed><script>(function(){var s=document.currentScript.closest('.section_contact6');if(!s||s.dataset.ready||!document.querySelector('[data-callback-open]'))return;s.dataset.ready='1';var d=s.querySelector('.contact6_dialog'),x=s.querySelector('.contact6_close'),last;s.classList.add('is-js');s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-labelledby','contact6-title');s.hidden=true;document.body.appendChild(s);function f(){return [].slice.call(d.querySelectorAll('a[href],button,input,select,textarea')).filter(function(e){return !e.disabled&&e.offsetParent!==null})}function open(e){if(e)e.preventDefault();last=document.activeElement;s.hidden=false;document.documentElement.classList.add('is-locked');var q=f();if(q.length)q[0].focus()}function close(e){if(e)e.preventDefault();s.hidden=true;document.documentElement.classList.remove('is-locked');if(last)last.focus()}document.addEventListener('click',function(e){var t=e.target.closest('[data-callback-open]');if(t)open(e)});x.addEventListener('click',close);s.addEventListener('click',function(e){if(e.target===s)close(e)});document.addEventListener('keydown',function(e){if(s.hidden)return;if(e.key==='Escape')close(e);if(e.key==='Tab'){var q=f(),a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}})})();</script></div>
+    </div>
+  </div>
+</section></main>
+<footer class="footer2_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="footer2_top">
+        <div class="footer2_brand">
+          <a href="#" class="footer2_logo" aria-label="Home"><svg viewBox="0 0 140 32" width="140" height="32" aria-hidden="true"><rect x="1" y="4" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20l5-9 5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="34" y="22" font-family="inherit" font-size="15" font-weight="700" fill="currentColor">Logo</text></svg></a>
+          <p class="text-size-small">Short company description for the footer: what you do and where.</p>
+          <a href="#" class="footer2_contact"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Street address, City, ST 00000</span></a>
+          <a href="tel:+10000000000" class="footer2_contact"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(000) 000-0000</span></a>
+        </div>
+        <div class="footer2_column"><p class="footer2_title">Quick links</p><a href="#" class="footer2_link">Quick links link one</a><a href="#" class="footer2_link">Quick links link two</a><a href="#" class="footer2_link">Quick links link three</a><a href="#" class="footer2_link">Quick links link four</a><a href="#" class="footer2_link">Quick links link five</a><a href="#" class="footer2_link">Quick links link six</a><a href="#" class="footer2_link">Quick links link seven</a><a href="#" class="footer2_link">Quick links link eight</a></div>
+        <div class="footer2_column"><p class="footer2_title">Information</p><a href="#" class="footer2_link">Information link one</a><a href="#" class="footer2_link">Information link two</a><a href="#" class="footer2_link">Information link three</a><a href="#" class="footer2_link">Information link four</a><a href="#" class="footer2_link">Information link five</a><a href="#" class="footer2_link">Information link six</a></div>
+        <div class="footer2_column"><p class="footer2_title">Get in touch</p><div class="footer2_socials"><a href="#" class="footer2_social" aria-label="Social profile 1"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a><a href="#" class="footer2_social" aria-label="Social profile 2"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a><a href="#" class="footer2_social" aria-label="Social profile 3"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a><a href="#" class="footer2_social" aria-label="Social profile 4"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a><a href="#" class="footer2_social" aria-label="Social profile 5"><span class="icon-embed-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-social"/></svg></span></a></div></div>
+      </div>
+      <div class="footer2_bottom">
+        <p class="text-size-tiny">© 2026 Company name. All rights reserved. Legal disclaimer placeholder about operators and regulatory status.</p>
+        <div class="footer2_legal"><a href="#" class="footer2_link">Terms and conditions</a><a href="#" class="footer2_link">Privacy policy</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

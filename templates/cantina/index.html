@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.200 9.500l6.1-.9z"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.900l7.600-3.800M8.200 13.100l7.600 3.800"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-3-1-5 1-8.500z"/></symbol></svg>
+<div class="page-wrapper">
+
+<header class="navbar7_component">
+  <a href="#main" class="navbar7_skip">Skip to main content</a>
+  <div class="navbar7_utility">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="navbar7_utility-inner">
+          <a href="tel:+15550100000" class="navbar7_phone"><span class="navbar7_phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span><span>(555) 010-0000</span></a>
+          <div class="navbar7_socials"><a href="#" class="navbar7_social" aria-label="Photo profile"><span class="navbar7_social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg></span></a><a href="#" class="navbar7_social" aria-label="Review profile"><span class="navbar7_social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span></a><a href="#" class="navbar7_social" aria-label="Social profile"><span class="navbar7_social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-share"/></svg></span></a><a href="#" class="navbar7_social" aria-label="Map listing"><span class="navbar7_social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="navbar7_container">
+        <a href="#" class="navbar7_logo" aria-label="Home"><svg viewBox="0 0 150 34" width="150" height="34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 19a8 8 0 0 1 16 0z" fill="currentColor"/><text x="40" y="23" font-family="inherit" font-size="16" font-weight="700" fill="currentColor">Logo</text></svg></a>
+        <nav class="navbar7_menu" id="navbar7-menu" aria-label="Main">
+          <div class="navbar7_links">
+            <a href="#" class="navbar7_link">Home</a><a href="#" class="navbar7_link">About</a><a href="#" class="navbar7_link">Services</a>
+            <div class="navbar7_dropdown">
+              <a href="#" class="navbar7_dropdown-toggle" aria-expanded="false" aria-controls="navbar7-list"><span>Locations</span><span class="navbar7_chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chevron"/></svg></span></a>
+              <div class="navbar7_dropdown-list" id="navbar7-list">
+                <a href="#" class="navbar7_dropdown-link"><span class="navbar7_dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Location one</span></a>
+                <a href="#" class="navbar7_dropdown-link"><span class="navbar7_dropdown-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></span><span>Location two</span></a>
+              </div>
+            </div>
+            <a href="#" class="navbar7_link">Pricing</a><a href="#" class="navbar7_link">Blog</a><a href="#" class="navbar7_link">Contact</a>
+          </div>
+        </nav>
+        <div class="navbar7_actions">
+          <a href="#" class="navbar7_rate"><span class="navbar7_rate-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>Rate us</span></a>
+          <a href="#" class="button is-small">Get a quote</a>
+          <a href="#" class="navbar7_menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar7-menu"><span class="icon-embed-small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header><main class="main-wrapper">
+<section class="section_header14" id="main">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="header14_component">
+          <div class="header14_photo is-left"><img src="lib-image:taco-platter" alt="Platter of freshly made tacos" class="header14_image" loading="eager"></div>
+          <div class="header14_content">
+            <p class="text-style-tagline">Hero tagline: what you cater</p>
+            <h1 class="heading-style-h1">Hero headline for food that brings people together</h1>
+            <p class="text-size-large">Subline: the events you serve and the area you cover, in one sentence.</p>
+            <div class="button-group"><a href="#" class="button">Book now</a><a href="#" class="button is-secondary">View the menu</a></div>
+          </div>
+          <div class="header14_photo is-right"><img src="lib-image:catering-spread" alt="Catering table set up for an event" class="header14_image" loading="eager"><div class="header14_badge"><span class="header14_badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-flame"/></svg></span><span>Badge line</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_layout19">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="layout19_component">
+          <div class="layout19_content">
+            <p class="text-style-tagline">About us</p>
+            <h2 class="heading-style-h2">Intro headline about how the food is made</h2>
+            <p class="text-size-medium">Intro paragraph: where the recipes come from, what is cooked on site and the kinds of events you serve, with <strong>key service terms</strong> in bold. Two or three sentences.</p>
+            <a href="#" class="button is-link"><span>Read our story</span><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+          </div>
+          <div class="layout19_strip" aria-label="Menu highlights"><a href="#" class="layout19_thumb"><img src="lib-image:taco-platter" alt="Photo of menu item one" class="layout19_image" loading="lazy"></a><a href="#" class="layout19_thumb"><img src="lib-image:catering-spread" alt="Photo of menu item two" class="layout19_image" loading="lazy"></a><a href="#" class="layout19_thumb"><img src="lib-image:grill-cook" alt="Photo of menu item three" class="layout19_image" loading="lazy"></a><a href="#" class="layout19_thumb"><img src="lib-image:event-guests" alt="Photo of menu item four" class="layout19_image" loading="lazy"></a><a href="#" class="layout19_thumb"><img src="lib-image:salsa-bar" alt="Photo of menu item five" class="layout19_image" loading="lazy"></a><a href="#" class="layout19_thumb"><img src="lib-image:celebration-table" alt="Photo of menu item six" class="layout19_image" loading="lazy"></a><a href="#" class="layout19_thumb"><img src="lib-image:taco-platter" alt="Photo of menu item seven" class="layout19_image" loading="lazy"></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_gallery1">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="gallery1_header">
+          <div class="gallery1_heading"><p class="text-style-tagline">Gallery</p><h2 class="heading-style-h2">Photo slider headline</h2></div>
+          <div class="gallery1_controls">
+            <p class="gallery1_count" aria-live="polite">1 / 8</p>
+            <a href="#" class="gallery1_arrow" data-scroll="prev" aria-label="Previous photos"><span class="gallery1_arrow-icon is-prev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+            <a href="#" class="gallery1_arrow" data-scroll="next" aria-label="Next photos"><span class="gallery1_arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+        <div class="gallery1_track" role="region" aria-label="Event photos" tabindex="0">
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:taco-platter" alt="Event photo one" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo one</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:catering-spread" alt="Event photo two" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo two</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:grill-cook" alt="Event photo three" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo three</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:event-guests" alt="Event photo four" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo four</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:salsa-bar" alt="Event photo five" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo five</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:celebration-table" alt="Event photo six" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo six</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:taco-platter" alt="Event photo seven" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo seven</figcaption>
+          </figure>
+          <figure class="gallery1_slide">
+            <div class="gallery1_image-wrapper"><img src="lib-image:catering-spread" alt="Event photo eight" class="gallery1_image" loading="lazy"></div>
+            <figcaption class="gallery1_caption">Caption for photo eight</figcaption>
+          </figure>
+        </div>
+        <div class="gallery1_script" data-wf-embed><script>(function(){var s=document.currentScript.closest('section');if(!s)return;var t=s.querySelector('.gallery1_track'),n=s.querySelector('.gallery1_count'),sl=[].slice.call(s.querySelectorAll('.gallery1_slide'));if(!t||!sl.length)return;function step(){return sl[0].getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||0)}function upd(){var i=Math.min(sl.length,Math.round(t.scrollLeft/step())+1);if(n)n.textContent=i+' / '+sl.length}[].slice.call(s.querySelectorAll('[data-scroll]')).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var d=b.getAttribute('data-scroll')==='next'?1:-1,end=t.scrollLeft+t.clientWidth>=t.scrollWidth-2,left=d>0&&end?0:d<0&&t.scrollLeft<2?t.scrollWidth:t.scrollLeft+d*step();t.scrollTo({left:left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});upd()})();</script></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_menu1">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="menu1_header">
+          <p class="text-style-tagline">Menu</p>
+          <h2 class="heading-style-h2">Catering menu headline</h2>
+          <p class="text-size-medium">Short intro: how the menu works, what every package includes and how pricing is set.</p>
+        </div>
+        <div class="menu1_component">
+          <div class="menu1_group is-main">
+            <div class="menu1_group-header"><h3 class="heading-style-h4">Category one: mains</h3><p class="menu1_unit">Price per guest</p></div>
+            <div class="menu1_items">
+              <div class="menu1_item">
+                <div class="menu1_item-top"><h4 class="menu1_item-name">Menu item one</h4><span class="menu1_dots"></span><p class="menu1_price">$00</p></div>
+                <p class="menu1_item-text">Short description: how it is prepared and what it is served with.</p>
+              </div>
+              <div class="menu1_item">
+                <div class="menu1_item-top"><h4 class="menu1_item-name">Menu item two</h4><span class="menu1_dots"></span><p class="menu1_price">$00</p></div>
+                <p class="menu1_item-text">Short description: how it is prepared and what it is served with.</p>
+              </div>
+              <div class="menu1_item">
+                <div class="menu1_item-top"><h4 class="menu1_item-name">Menu item three</h4><span class="menu1_dots"></span><p class="menu1_price">$00</p></div>
+                <p class="menu1_item-text">Short description: how it is prepared and what it is served with.</p>
+              </div>
+              <div class="menu1_item">
+                <div class="menu1_item-top"><h4 class="menu1_item-name">Menu item four</h4><span class="menu1_dots"></span><p class="menu1_price">$00</p></div>
+                <p class="menu1_item-text">Short description: how it is prepared and what it is served with.</p>
+              </div>
+              <div class="menu1_item">
+                <div class="menu1_item-top"><h4 class="menu1_item-name">Menu item five</h4><span class="menu1_dots"></span><p class="menu1_price">$00</p></div>
+                <p class="menu1_item-text">Short description: how it is prepared and what it is served with.</p>
+              </div>
+            </div>
+          </div>
+          <div class="menu1_side">
+            <div class="menu1_group">
+              <div class="menu1_group-header"><h3 class="heading-style-h4">Category two: included</h3><p class="menu1_unit">Included</p></div>
+              <div class="menu1_chips"><span class="menu1_chip">Salsa or topping one</span><span class="menu1_chip">Salsa or topping two</span><span class="menu1_chip">Salsa or topping three</span><span class="menu1_chip">Salsa or topping four</span><span class="menu1_chip">Salsa or topping five</span><span class="menu1_chip">Salsa or topping six</span></div>
+            </div>
+            <div class="menu1_group">
+              <div class="menu1_group-header"><h3 class="heading-style-h4">Category three: add-ons</h3><p class="menu1_unit">Per guest</p></div>
+              <div class="menu1_rows"><div class="menu1_row"><p class="menu1_row-name">Add-on one</p><span class="menu1_dots"></span><p class="menu1_price">$0</p></div><div class="menu1_row"><p class="menu1_row-name">Add-on two</p><span class="menu1_dots"></span><p class="menu1_price">$0</p></div><div class="menu1_row"><p class="menu1_row-name">Add-on three</p><span class="menu1_dots"></span><p class="menu1_price">$0</p></div></div>
+            </div>
+            <div class="menu1_group">
+              <div class="menu1_group-header"><h3 class="heading-style-h4">Category four: drinks</h3><p class="menu1_unit">Each</p></div>
+              <div class="menu1_rows"><div class="menu1_row"><p class="menu1_row-name">Drink one</p><span class="menu1_dots"></span><p class="menu1_price">$0</p></div><div class="menu1_row"><p class="menu1_row-name">Drink two</p><span class="menu1_dots"></span><p class="menu1_price">$0</p></div><div class="menu1_row"><p class="menu1_row-name">Drink three</p><span class="menu1_dots"></span><p class="menu1_price">$0</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="menu1_footer">
+          <p class="menu1_note"><strong>Minimums:</strong> note the minimum guest count, service time and travel area here.</p>
+          <a href="#" class="button">Book an event</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_gallery2">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="gallery2_header">
+          <div class="gallery2_heading"><p class="text-style-tagline">Why choose us</p><h2 class="heading-style-h2">Photo mosaic headline</h2><p class="text-size-medium">One or two sentences on what guests can expect at your events.</p></div>
+          <a href="#" class="button">Book now</a>
+        </div>
+        <div class="gallery2_component"><a href="#" class="gallery2_tile is-tall" aria-label="Open photo one"><img src="lib-image:taco-platter" alt="Gallery photo one" class="gallery2_image" loading="lazy"><span class="gallery2_zoom"><span class="gallery2_zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span></span></a><a href="#" class="gallery2_tile is-wide" aria-label="Open photo two"><img src="lib-image:catering-spread" alt="Gallery photo two" class="gallery2_image" loading="lazy"><span class="gallery2_zoom"><span class="gallery2_zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span></span></a><a href="#" class="gallery2_tile" aria-label="Open photo three"><img src="lib-image:grill-cook" alt="Gallery photo three" class="gallery2_image" loading="lazy"><span class="gallery2_zoom"><span class="gallery2_zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span></span></a><a href="#" class="gallery2_tile" aria-label="Open photo four"><img src="lib-image:event-guests" alt="Gallery photo four" class="gallery2_image" loading="lazy"><span class="gallery2_zoom"><span class="gallery2_zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span></span></a><a href="#" class="gallery2_tile" aria-label="Open photo five"><img src="lib-image:salsa-bar" alt="Gallery photo five" class="gallery2_image" loading="lazy"><span class="gallery2_zoom"><span class="gallery2_zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span></span></a><a href="#" class="gallery2_tile" aria-label="Open photo six"><img src="lib-image:celebration-table" alt="Gallery photo six" class="gallery2_image" loading="lazy"><span class="gallery2_zoom"><span class="gallery2_zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-expand"/></svg></span></span></a></div>
+        <div class="gallery2_lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+          <a href="#" class="gallery2_lightbox-button is-close" data-lightbox="close" aria-label="Close photo viewer"><span class="gallery2_lightbox-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></span></a>
+          <a href="#" class="gallery2_lightbox-button is-prev" data-lightbox="prev" aria-label="Previous photo"><span class="gallery2_lightbox-icon is-prev" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+          <div class="gallery2_lightbox-figure"><img src="lib-image:placeholder" alt="" class="gallery2_lightbox-image" loading="lazy"><p class="gallery2_lightbox-caption">1 / 6</p></div>
+          <a href="#" class="gallery2_lightbox-button" data-lightbox="next" aria-label="Next photo"><span class="gallery2_lightbox-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+        </div>
+        <div class="gallery2_script" data-wf-embed><script>(function(){var s=document.currentScript.closest('section');if(!s)return;var tiles=[].slice.call(s.querySelectorAll('.gallery2_tile')),box=s.querySelector('.gallery2_lightbox');if(!tiles.length||!box)return;var pic=box.querySelector('.gallery2_lightbox-image'),cap=box.querySelector('.gallery2_lightbox-caption'),cur=0,last=null;function show(i){cur=(i+tiles.length)%tiles.length;var im=tiles[cur].querySelector('img');pic.src=im.currentSrc||im.src;pic.alt=im.alt;cap.textContent=(cur+1)+' / '+tiles.length+(im.alt?'  '+im.alt:'')}function open(i){last=document.activeElement;show(i);box.classList.add('is-open');box.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';box.querySelector('[data-lightbox=close]').focus()}function close(){box.classList.remove('is-open');box.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(last)last.focus()}tiles.forEach(function(t,i){t.setAttribute('role','button');t.addEventListener('click',function(e){e.preventDefault();open(i)})});box.addEventListener('click',function(e){var b=e.target.closest('[data-lightbox]');if(b){e.preventDefault();var a=b.getAttribute('data-lightbox');if(a==='close')close();else show(cur+(a==='next'?1:-1))}else if(e.target===box)close()});document.addEventListener('keydown',function(e){if(!box.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key==='Tab'){var f=[].slice.call(box.querySelectorAll('a')),a=document.activeElement,k=f.indexOf(a);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}})})();</script></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section_blog7">
+  <div class="padding-global">
+    <div class="container-medium">
+      <div class="padding-section-large">
+        <div class="blog7_header">
+          <p class="text-style-tagline">Blog</p>
+          <h1 class="heading-style-h1">Blog page title</h1>
+          <p class="text-size-medium">Short line about what the blog covers and who it is for.</p>
+        </div>
+        <ol class="blog7_list">
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label one</p>
+                  <h2 class="blog7_title">Blog post title one: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label two</p>
+                  <h2 class="blog7_title">Blog post title two: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label three</p>
+                  <h2 class="blog7_title">Blog post title three: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label four</p>
+                  <h2 class="blog7_title">Blog post title four: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label five</p>
+                  <h2 class="blog7_title">Blog post title five: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label six</p>
+                  <h2 class="blog7_title">Blog post title six: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label seven</p>
+                  <h2 class="blog7_title">Blog post title seven: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label eight</p>
+                  <h2 class="blog7_title">Blog post title eight: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+            <li class="blog7_item">
+              <a href="#" class="blog7_link">
+                <p class="blog7_date">Mon 00, 2026</p>
+                <div class="blog7_body">
+                  <p class="blog7_label">Topic label nine</p>
+                  <h2 class="blog7_title">Blog post title nine: a helpful guide for planning your event</h2>
+                  <p class="blog7_text">Post summary in one or two sentences, so readers know what they will learn before they click through.</p>
+                </div>
+                <span class="blog7_arrow"><span class="icon-1x1-xsmall" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></span>
+              </a>
+            </li>
+        </ol>
+        <div class="blog7_footer">
+          <p class="blog7_status" aria-live="polite">Showing 9 of 9 posts</p>
+          <a href="#" class="blog7_more">Load more posts</a>
+        </div>
+        <div class="blog7_script" data-wf-embed><script>(function(){var s=document.currentScript.closest('section');if(!s)return;var rows=[].slice.call(s.querySelectorAll('.blog7_item')),b=s.querySelector('.blog7_more'),st=s.querySelector('.blog7_status'),per=5,shown=per;if(!b||rows.length<=per)return;function draw(){rows.forEach(function(r,i){r.style.display=i>=shown?'none':''});b.style.display=shown>=rows.length?'none':'inline-flex';if(st)st.textContent='Showing '+Math.min(shown,rows.length)+' of '+rows.length+' posts'}b.setAttribute('role','button');b.addEventListener('click',function(e){e.preventDefault();var first=rows[shown];shown+=per;draw();if(first){var l=first.querySelector('a');if(l)l.focus()}});draw()})();</script></div>
+      </div>
+    </div>
+  </div>
+</section></main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

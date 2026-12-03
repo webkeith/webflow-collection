@@ -1,0 +1,202 @@
+{
+  "slug": "keystone",
+  "name": "Keystone",
+  "source": "Section patterns analysed from ascendlending.net pages / and /loan-officer-directory (structure only; placeholder copy, original colours, library images). Cookie consent: reuse consent1 from Linehaul.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+  "font_names": "Plus Jakarta Sans (400, 500, 600, 700, 800)",
+  "blocks": [
+    {
+      "key": "navbar4",
+      "selector": "header.navbar4_component",
+      "name": "Navbar: three dropdowns, calculator + apply buttons",
+      "category": "Navbar",
+      "desc": "Logo, Loans / team / resources dropdowns, contact link, secondary and primary buttons; drawer under 992px.",
+      "nav": true
+    },
+    {
+      "key": "header9",
+      "selector": "section.section_header9",
+      "name": "Header: full-bleed photo hero, centered",
+      "category": "Hero Header",
+      "desc": "Background photo (swap for a Webflow Background Video), home mark, H1, intro and two large buttons; CSS rise-in on load."
+    },
+    {
+      "key": "layout14",
+      "selector": "section.section_layout14",
+      "name": "Layout: about split with decorative shapes",
+      "category": "Layout",
+      "desc": "Tagline, H2, paragraph and link beside a photo layered over a tinted block and dot pattern."
+    },
+    {
+      "key": "feature12",
+      "selector": "section.section_feature12",
+      "name": "Feature: three framed image cards",
+      "category": "Feature",
+      "desc": "Photos inside an offset outline frame, with title and description. Image zooms on hover; cards fade up on scroll.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "feature12_card",
+          "image": "feature12_image"
+        },
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_feature12",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "feature12_card",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "feature12_card",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "feature12_card",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "feature12_card",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred); visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "feature13",
+      "selector": "section.section_feature13",
+      "name": "Feature: loan options grid + text-roll button",
+      "category": "Feature",
+      "desc": "Six linked loan cards (tag, name, description, arrow that slides on hover) and a pill button whose label rolls up on hover.",
+      "ix": [
+        {
+          "type": "hover",
+          "trigger": "feature13_card",
+          "in": [
+            {
+              "type": "move",
+              "target": "feature13_arrow",
+              "x": 4,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "feature13_arrow",
+              "x": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ]
+        },
+        {
+          "type": "hover",
+          "trigger": "feature13_button",
+          "in": [
+            {
+              "type": "move",
+              "target": "feature13_label",
+              "y": -100,
+              "unit": "%",
+              "duration": 300,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "feature13_label",
+              "y": 0,
+              "unit": "%",
+              "duration": 300,
+              "easing": "outQuart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "testimonial4",
+      "selector": "section.section_testimonial4",
+      "name": "Testimonial: photo-avatar carousel",
+      "category": "Testimonial",
+      "desc": "Dark section with prev/next buttons and a swipeable scroll-snap row of quote cards with client photos. Works by swipe or scroll if the script is missing."
+    },
+    {
+      "key": "cta4",
+      "selector": "section.section_cta4",
+      "name": "CTA: careers band with photo",
+      "category": "CTA",
+      "desc": "Clay-coloured band: headline, pitch and button beside a photo, with a tri-colour bar below."
+    },
+    {
+      "key": "blog6",
+      "selector": "section.section_blog6",
+      "name": "Blog: three article cards + read all",
+      "category": "Blog",
+      "desc": "Header with read-all button and three cards (cover, category, date, title, excerpt). Image zooms on hover.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "blog6_card",
+          "image": "blog6_image"
+        }
+      ]
+    },
+    {
+      "key": "header10",
+      "selector": "section.section_header10",
+      "name": "Header: centered page header with accent bar",
+      "category": "Hero Header",
+      "desc": "Tagline, H1 and a three-segment decorative bar on a cream band."
+    },
+    {
+      "key": "team1",
+      "selector": "section.section_team1",
+      "name": "Layout: team directory with filters",
+      "category": "Layout",
+      "desc": "Intro, location select and name search with live count and empty state, then officer cards (headshot, region, email, phone, meet + apply). Filter script included; all cards show if it is missing.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "team1_card",
+          "image": "team1_image"
+        }
+      ],
+      "static": {
+        "remove": [
+          "team1_filter-wrapper"
+        ]
+      }
+    },
+    {
+      "key": "layout15",
+      "selector": "section.section_layout15",
+      "name": "Layout: company story + founder cards",
+      "category": "Layout",
+      "desc": "Story text with subheading and button beside two linked founder cards (photo, name, role)."
+    },
+    {
+      "key": "footer4",
+      "selector": "footer.footer4_component",
+      "name": "Footer: four columns, newsletter, trust badges, disclaimer",
+      "category": "Footer",
+      "desc": "Brand + socials, three link columns, newsletter, trust-badge row, licensing disclaimer and legal bar with a cookie-preferences link (opens consent1)."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "slug": "tradewind",
+  "name": "Tradewind",
+  "source": "New section patterns from seaairglobal.com pages / and /services/ocean-services (structure only; placeholder copy, original colours, library images). Navbar, footer, stats, blog, benefits, page hero and FAQ reuse existing library blocks.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap",
+  "font_names": "Outfit (400, 500, 600, 700, 800)",
+  "blocks": [
+    {
+      "key": "header11",
+      "selector": "section.section_header11",
+      "name": "Header: full-bleed photo hero, left-aligned",
+      "category": "Hero Header",
+      "desc": "Photo (swap for a Webflow Background Video, which includes a pause control) with a directional overlay, tagline, H1, subline and two buttons; CSS rise-in on load."
+    },
+    {
+      "key": "layout16",
+      "selector": "section.section_layout16",
+      "name": "Layout: centered text intro",
+      "category": "Layout",
+      "desc": "Tagline, H2, a rich paragraph with bold key terms and one button. Works as an about intro or a service intro."
+    },
+    {
+      "key": "feature14",
+      "selector": "section.section_feature14",
+      "name": "Feature: value marquee",
+      "category": "Feature",
+      "desc": "Full-width scrolling strip of icon + short label value points; pauses on hover and stops for reduced motion.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".feature14_component",
+          "track": ".feature14_track"
+        }
+      ]
+    },
+    {
+      "key": "feature15",
+      "selector": "section.section_feature15",
+      "name": "Feature: four linked service cards",
+      "category": "Feature",
+      "desc": "Photo, title, description and 'view service' row whose arrow slides on hover; image zooms. Cards fade up on scroll.",
+      "ix": [
+        {
+          "type": "hover",
+          "trigger": "feature15_card",
+          "in": [
+            {
+              "type": "move",
+              "target": "feature15_arrow",
+              "x": 4,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "feature15_arrow",
+              "x": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ]
+        },
+        {
+          "type": "hover-zoom",
+          "trigger": "feature15_card",
+          "image": "feature15_image"
+        },
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_feature15",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "feature15_card",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "feature15_card",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "feature15_card",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "feature15_card",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred); visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "testimonial5",
+      "selector": "section.section_testimonial5",
+      "name": "Testimonial: single-quote slider",
+      "category": "Testimonial",
+      "desc": "Dark centered section with one long quote at a time, prev/next arrows and dot tabs. Accessible pager script; all quotes show (and controls hide) if it is missing."
+    },
+    {
+      "key": "feature17",
+      "selector": "section.section_feature17",
+      "name": "Feature: service image cards (2×2)",
+      "category": "Feature",
+      "desc": "Header, four horizontal cards with photo, title and description, and a contact button. Image zooms on hover.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "feature17_card",
+          "image": "feature17_image"
+        }
+      ]
+    },
+    {
+      "key": "layout17",
+      "selector": "section.section_layout17",
+      "name": "Layout: terms & definitions tabs",
+      "category": "Layout",
+      "desc": "Vertical term list beside a definition panel with paragraphs and a bulleted list; tabs scroll horizontally on tablet. Accessible tabs script; every definition shows if it is missing.",
+      "static": {
+        "css": [
+          "& .layout17_component { grid-template-columns: 1fr !important; }"
+        ]
+      }
+    }
+  ]
+}

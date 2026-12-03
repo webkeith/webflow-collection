@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" width="240" height="400" role="img" aria-label="Placeholder tumbler model">
+  <defs>
+    <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#55705f"/><stop offset=".38" stop-color="#86a38f"/><stop offset=".62" stop-color="#6f8f7a"/><stop offset="1" stop-color="#4a6253"/></linearGradient>
+    <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#9da2a6"/><stop offset=".4" stop-color="#eef0f1"/><stop offset="1" stop-color="#8e9397"/></linearGradient>
+  </defs>
+  <ellipse cx="120" cy="386" rx="78" ry="10" fill="#000" opacity=".14"/>
+  <rect x="124" y="18" width="11" height="86" rx="5" fill="#e8e2d6" transform="rotate(7 130 60)"/>
+  <path d="M38 96h164l-6 12H44z" fill="#24282a"/>
+  <path d="M34 96c0-8 12-14 86-14s86 6 86 14z" fill="#2f3436"/>
+  <rect x="40" y="106" width="160" height="18" rx="3" fill="url(#s)"/>
+  <path d="M42 124h156l-20 248a10 10 0 0 1-10 9H72a10 10 0 0 1-10-9z" fill="url(#b)"/>
+  <rect x="62" y="366" width="116" height="12" rx="4" fill="url(#s)"/>
+  <text x="120" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#f3eee6" opacity=".9">PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,182 @@
+{
+  "slug": "meridian",
+  "name": "Meridian",
+  "source": "New section patterns from sacaa.cc pages /, /about/ and /events/ (structure only; placeholder copy, original colours, library images). Other sections reuse existing library blocks.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap",
+  "font_names": "Figtree (400, 500, 600, 700, 800)",
+  "blocks": [
+    {
+      "key": "navbar5",
+      "selector": "header.navbar5_component",
+      "name": "Navbar: utility bar, flat links, sign in + button",
+      "category": "Navbar",
+      "desc": "Skip link, dark utility bar (brand line and three links), logo, seven flat links, sign-in link and member button; drawer under 992px.",
+      "nav": true
+    },
+    {
+      "key": "header12",
+      "selector": "section.section_header12",
+      "name": "Header: photo hero with numbered pills",
+      "category": "Hero Header",
+      "desc": "Background photo with directional overlay, eyebrow, H1, intro, two buttons, italic tagline and three numbered pills; CSS rise-in on load."
+    },
+    {
+      "key": "layout18",
+      "selector": "section.section_layout18",
+      "name": "Layout: regions with monogram cards",
+      "category": "Layout",
+      "desc": "Two photos with a caption card beside eyebrow, H2, intro, four monogram region cards and a button. Region cards fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_layout18",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "layout18_region",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "layout18_region",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "layout18_region",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "layout18_region",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "feature18",
+      "selector": "section.section_feature18",
+      "name": "Feature: bento with photo card + icon list",
+      "category": "Feature",
+      "desc": "Section header, a large linked photo card (eyebrow, H3, text, arrow) beside three icon items and a link. Image zooms and arrow nudges on hover.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "feature18_feature",
+          "image": "feature18_image"
+        },
+        {
+          "type": "hover",
+          "trigger": "feature18_feature",
+          "in": [
+            {
+              "type": "move",
+              "target": "feature18_arrow",
+              "x": 4,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "feature18_arrow",
+              "x": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "header13",
+      "selector": "section.section_header13",
+      "name": "Header: text hero with programme index",
+      "category": "Hero Header",
+      "desc": "Eyebrow, H1, intro and two buttons beside a white card listing four location + programme links."
+    },
+    {
+      "key": "event1",
+      "selector": "section.section_event1",
+      "name": "Events: event cards with status + details",
+      "category": "Events",
+      "desc": "Header with planning-notice callout, then four event cards: index, status badge (is-planned combo), location, H3, text, label/value rows and a register button. Cards fade up on scroll; arrow nudges on hover.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_event1",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "event1_card",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "event1_card",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "event1_card",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "event1_card",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Fade-up on scroll (inferred); content stays visible if the interaction is missing."
+        },
+        {
+          "type": "hover",
+          "trigger": "event1_card",
+          "in": [
+            {
+              "type": "move",
+              "target": "event1_arrow",
+              "x": 4,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "out": [
+            {
+              "type": "move",
+              "target": "event1_arrow",
+              "x": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "footer5",
+      "selector": "footer.footer5_component",
+      "name": "Footer: link cards + slogan band",
+      "category": "Footer",
+      "desc": "Brand column with button, two link columns, connect column with two rich link cards, a slogan band with monogram and button, and a legal row with back-to-top link."
+    }
+  ]
+}
