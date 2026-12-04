@@ -19,14 +19,115 @@
       "name": "Navbar: phone + social bar, locations dropdown",
       "category": "Navbar",
       "desc": "Skip link, dark utility bar with click-to-call and four icon links, logo, six links plus a Locations dropdown, review link and quote button; drawer under 992px.",
-      "nav": true
+      "nav": true,
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar7_dropdown-toggle",
+          "title": "Cantina / Navbar dropdown",
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar7_dropdown-list",
+              "value": "flex",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar7_chevron",
+              "value": 180,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar7_dropdown-list",
+              "value": "none",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar7_chevron",
+              "value": 0,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Click opens the dropdown and turns the chevron; click again closes it."
+        },
+        {
+          "type": "click",
+          "trigger": "navbar7_menu-button",
+          "title": "Cantina / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar7_menu",
+              "value": "block",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar7_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "header14",
       "selector": "section.section_header14",
       "name": "Header: centered headline between two tilted photos",
       "category": "Hero Header",
-      "desc": "Tagline, H1, subline and two buttons centered between two framed, tilted photos, with a floating badge. Photos drop below the text under 992px; CSS rise-in on load."
+      "desc": "Tagline, H1, subline and two buttons centered between two framed, tilted photos, with a floating badge. Photos drop below the text under 992px; CSS rise-in on load.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_header14",
+          "offset": 0,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "header14_content",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "header14_content",
+              "y": 16
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "header14_content",
+              "value": 1,
+              "duration": 800,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "header14_content",
+              "y": 0,
+              "duration": 800,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Entrance on load: the hero content fades up as the section enters view. Content stays visible if the interaction is missing."
+        }
+      ]
     },
     {
       "key": "layout19",

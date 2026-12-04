@@ -19,14 +19,79 @@
       "name": "Navbar: utility bar, flat links, sign in + button",
       "category": "Navbar",
       "desc": "Skip link, dark utility bar (brand line and three links), logo, seven flat links, sign-in link and member button; drawer under 992px.",
-      "nav": true
+      "nav": true,
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar5_menu-button",
+          "title": "Meridian / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar5_menu",
+              "value": "block",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar5_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "header12",
       "selector": "section.section_header12",
       "name": "Header: photo hero with numbered pills",
       "category": "Hero Header",
-      "desc": "Background photo with directional overlay, eyebrow, H1, intro, two buttons, italic tagline and three numbered pills; CSS rise-in on load."
+      "desc": "Background photo with directional overlay, eyebrow, H1, intro, two buttons, italic tagline and three numbered pills; CSS rise-in on load.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_header12",
+          "offset": 0,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "header12_component",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "header12_component",
+              "y": 16
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "header12_component",
+              "value": 1,
+              "duration": 800,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "header12_component",
+              "y": 0,
+              "duration": 800,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Entrance on load: the hero content fades up as the section enters view. Content stays visible if the interaction is missing."
+        }
+      ]
     },
     {
       "key": "layout18",

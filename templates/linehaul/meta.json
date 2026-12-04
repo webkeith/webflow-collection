@@ -21,14 +21,115 @@
       "name": "Navbar: dark bar, three dropdowns, login + quote",
       "category": "Navbar",
       "desc": "Skip link, logo, Home, three dropdowns, two links, login text link and quote button; drawer under 992px.",
-      "nav": true
+      "nav": true,
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar3_dropdown-toggle",
+          "title": "Linehaul / Navbar dropdown",
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar3_dropdown-list",
+              "value": "flex",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar3_chevron",
+              "value": 180,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar3_dropdown-list",
+              "value": "none",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar3_chevron",
+              "value": 0,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Click opens the dropdown and turns the chevron; click again closes it."
+        },
+        {
+          "type": "click",
+          "trigger": "navbar3_menu-button",
+          "title": "Linehaul / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar3_menu",
+              "value": "block",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar3_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "header7",
       "selector": "section.section_header7",
       "name": "Header: full-bleed photo hero, uppercase headline",
       "category": "Hero Header",
-      "desc": "Background photo with dark gradient, tagline, uppercase H1, lead, supporting line and two buttons; CSS rise-in on load (reduced-motion safe)."
+      "desc": "Background photo with dark gradient, tagline, uppercase H1, lead, supporting line and two buttons; CSS rise-in on load (reduced-motion safe).",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_header7",
+          "offset": 0,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "header7_component",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "header7_component",
+              "y": 16
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "header7_component",
+              "value": 1,
+              "duration": 800,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "header7_component",
+              "y": 0,
+              "duration": 800,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Entrance on load: the hero content fades up as the section enters view. Content stays visible if the interaction is missing."
+        }
+      ]
     },
     {
       "key": "feature11",

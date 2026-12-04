@@ -38,7 +38,72 @@
         "css": [
           "& .navbar2_ticker-text { white-space: normal; text-align: center; }"
         ]
-      }
+      },
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar2_dropdown-toggle",
+          "title": "Altitude / Navbar dropdown",
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar2_dropdown-list",
+              "value": "flex",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar2_chevron",
+              "value": 180,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar2_dropdown-list",
+              "value": "none",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar2_chevron",
+              "value": 0,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Click opens the dropdown and turns the chevron; click again closes it."
+        },
+        {
+          "type": "click",
+          "trigger": "navbar2_menu-button",
+          "title": "Altitude / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar2_menu",
+              "value": "block",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar2_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "header5",

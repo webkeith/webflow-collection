@@ -1,9 +1,10 @@
 'use client';
 import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Toaster } from '@/components/ui/sonner';
-import { forWebflow, isCopying, pasteClip, pasteInto, setClip, sourceText } from '@/lib/actions';
+import { forWebflow, isCopying, pasteClip, pasteExternal, setClip, sourceText } from '@/lib/actions';
+import { readWebflowClip } from '@/lib/render';
 import { blockById } from '@/lib/library';
 import { modeLabel } from '@/lib/payload';
 import { getState, hydrate, loadBlock, modeOf, peekBlock } from '@/lib/store';
@@ -12,7 +13,7 @@ const editable = (t: EventTarget | null) => t instanceof Element && !!t.closest(
 
 /** Loads saved state and wires Ctrl/Cmd + C and V to the selected block and the Page builder. */
 export function Providers({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname(), router = useRouter();
   useEffect(() => { hydrate(); }, []);
   useEffect(() => {
     const onCopy = (e: ClipboardEvent) => {
@@ -34,17 +35,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
       toast.success(`Copied ${name} (${modeLabel(mode)}). Paste in the Page builder or the Webflow Designer.`);
     };
     const onPaste = (e: ClipboardEvent) => {
-      if (pathname !== '/page-builder' || editable(e.target)) return;
-      e.preventDefault();
-      const sys = e.clipboardData?.getData('application/json') || e.clipboardData?.getData('text/plain') || '';
+      if (editable(e.target)) return;
+      const dt = e.clipboardData;
+      const sys = dt?.getData('application/json') || dt?.getData('text/plain') || '';
       const { clip } = getState();
-      if (clip && (!sys || sys === clip.sent || sys === forWebflow(clip.text))) return pasteClip();
-      if (sys) return void pasteInto(sys, null, 'Pasted block', '');
+      const own = !!clip && (!sys || sys === clip.sent || sys === forWebflow(clip.text));
+      if (pathname !== '/page-builder') {
+        // Elsewhere in the app, only a Webflow component copied outside the library is picked up; any other paste is left alone.
+        if (own || !readWebflowClip(dt).ok) return;
+        e.preventDefault();
+        if (pasteExternal(dt, true)) toast.message('Added to the end of your page.', { action: { label: 'Open Page builder', onClick: () => router.push('/page-builder') } });
+        return;
+      }
+      e.preventDefault();
+      if (own) return pasteClip();
+      if (sys || dt?.types?.length) return void pasteExternal(dt);
       pasteClip();
     };
     document.addEventListener('copy', onCopy);
     document.addEventListener('paste', onPaste);
     return () => { document.removeEventListener('copy', onCopy); document.removeEventListener('paste', onPaste); };
-  }, [pathname]);
+  }, [pathname, router]);
   return <>{children}<Toaster /></>;
 }

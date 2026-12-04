@@ -18,7 +18,36 @@
       "name": "Navbar: product shop bar",
       "category": "Navbar",
       "desc": "Skip link, logo, four links, cart icon with count and a shop button on a blurred translucent bar; drawer under 992px.",
-      "nav": true
+      "nav": true,
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar6_menu-button",
+          "title": "Vessel / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar6_menu",
+              "value": "block",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar6_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "product1",

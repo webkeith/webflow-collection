@@ -48,7 +48,8 @@ function pageKeys(meta: TemplateMeta): string[] {
 function includes(meta: BlockMeta, r: BuiltBlock): string {
   const parts: string[] = [];
   if (r.ixDocs.length) parts.push('Webflow interactions');
-  if (r.html.includes('<script') || meta.nav) parts.push('a script');
+  // Only a block's own widget embed can carry a script: accordions, marquees, menus and entrances are native interactions.
+  if (r.json.payload.nodes.some((n) => n.type === 'HtmlEmbed' && String(n.data?.embed?.meta?.html ?? '').includes('<script'))) parts.push('a script');
   return parts.length ? 'Includes ' + parts.join(' and ') : 'Includes hover transitions';
 }
 

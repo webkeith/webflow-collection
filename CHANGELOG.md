@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.3.0 (2026-12-04)
+- **Paste from clipboard.** Ctrl/Cmd + V now accepts a component copied in Webflow format outside this library (another component library, or the Webflow Designer). It reads the `application/json` clipboard type, or the same JSON carried as plain text.
+  - In the Page builder it lands after the selected block, or at the end. On any other screen it is added to the end of the page, with a link to the Page builder.
+  - The component is drawn from its own payload: element hierarchy, text, classes, combo classes, breakpoint and hover styles. Click any text to edit it; edits are saved and go out with **Copy page to Webflow**.
+  - Webflow widgets (navbar, tabs, slider, forms) are drawn without their behaviour and paste back into Webflow unchanged. Interactions are kept in the payload but do not play in the preview. Scripts inside pasted embeds never run here.
+  - Clear messages when the clipboard holds text, other JSON, a file, an empty component, or nothing the browser will pass on. Safari does not pass component data between sites; use Chrome, Edge or Firefox.
+- Pasting library blocks works as before.
+
+## v2.2.0 (2026-12-03)
+- **Motion now pastes as native Webflow interactions instead of scripts and CSS animations.** After pasting, these appear in the Designer's Interactions panel as element triggers and can be edited there:
+  - Marquees and the announcement ticker (5 blocks): a looping scroll-into-view interaction replaces the CSS keyframe animation and the pause-button script.
+  - Navbars (9 blocks): the mobile menu button and every dropdown are click interactions (Hide/Show, plus a chevron rotation). The navbar script is no longer pasted.
+  - Hero entrances (6 blocks): a scroll-into-view interaction replaces the CSS entrance animation.
+  - Accordions: already interactions; their helper script is no longer pasted.
+- The matching CSS (keyframes, `animation` rules, `.is-open` and `[aria-expanded]` rules) is left out of Global styles so nothing runs twice. Paste Global styles again in projects that already have it.
+- New interaction step `display` and spec type `marquee` in `meta.json`; targets can use `"scope": "SIBLINGS"` or `"ALL"`.
+- Paste checks 13 and 14 cover Hide/Show on a sibling and the looping move.
+- Not converted, because they are widgets with logic rather than animation: tabs, sliders, the lightbox, load more, filters, search, the consent dialog and the 3D viewer keep their embed. Lantern's shadow-on-scroll needs a page trigger, which Webflow does not paste between sites, so it is not included.
+- Library previews and Copy HTML still use the small scripts, since Webflow's interaction engine only runs inside Webflow.
+
 ## v2.1.1 (2026-12-03)
 - **Fixed previews showing the app with a 404 on Vercel.** Vercel serves every `.html` file of a static export without its extension, so the preview iframes requested addresses that did not exist and got the 404 page. Previews are now generated as `.htm`, which is served the same way by Vercel, `npm run dev` and `npm run start`.
 - **Templates are back** as complete pages: cards preview the composed page, each template opens at `/templates/<slug>` with **Copy full page**, **Edit in Page builder**, the Interactive / Static switch and the section dropdown. Blocks stays the home page; a block's preview links to its template.

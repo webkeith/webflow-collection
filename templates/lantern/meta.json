@@ -24,7 +24,72 @@
       "name": "Navbar: white with mega dropdowns",
       "category": "Navbar",
       "desc": "Sticky white bar that tightens on scroll, Topics and Learn dropdowns, links, Start Here.",
-      "nav": true
+      "nav": true,
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar_dropdown-toggle",
+          "title": "Lantern / Navbar dropdown",
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar_dropdown-list",
+              "value": "block",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar_dropdown-icon",
+              "value": 180,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar_dropdown-list",
+              "value": "none",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar_dropdown-icon",
+              "value": 0,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Click opens the dropdown and turns the chevron; click again closes it."
+        },
+        {
+          "type": "click",
+          "trigger": "navbar_menu-button",
+          "title": "Lantern / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar_menu",
+              "value": "flex",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "hero",

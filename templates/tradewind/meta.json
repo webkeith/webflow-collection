@@ -19,7 +19,43 @@
       "selector": "section.section_header11",
       "name": "Header: full-bleed photo hero, left-aligned",
       "category": "Hero Header",
-      "desc": "Photo (swap for a Webflow Background Video, which includes a pause control) with a directional overlay, tagline, H1, subline and two buttons; CSS rise-in on load."
+      "desc": "Photo (swap for a Webflow Background Video, which includes a pause control) with a directional overlay, tagline, H1, subline and two buttons; CSS rise-in on load.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_header11",
+          "offset": 0,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "header11_component",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "header11_component",
+              "y": 16
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "header11_component",
+              "value": 1,
+              "duration": 800,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "header11_component",
+              "y": 0,
+              "duration": 800,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Entrance on load: the hero content fades up as the section enters view. Content stays visible if the interaction is missing."
+        }
+      ]
     },
     {
       "key": "layout16",

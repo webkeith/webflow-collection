@@ -27,6 +27,7 @@ Open http://localhost:3000. `npm run dev` first builds the library data from `te
 ## Using the app
 
 - **Blocks** (home): a gallery of every block. The sidebar lists the categories; the toolbar filters by style and search. Click a block to open its full preview, where you can try it, switch between interactive and static, change the preview width, and use **Copy to Webflow**, **Add to page**, **Copy HTML** and **Download JSON**. The arrows step through the filtered list, and Ctrl/Cmd + C copies the open block. Each preview has its own link, for example `/?block=cantina-menu1`.
+- **Paste from clipboard**: copy a component for Webflow in another component library or in the Designer, then press Ctrl/Cmd + V in the app. It is added to the Page builder with its elements, text, classes and styles, and its text can be edited in place. Use Chrome, Edge or Firefox.
 - **Templates**: each template is one complete page, in the order listed in `page` in its `meta.json`. Open it to preview the whole page, **Copy full page** in one paste, or pick a single section from the dropdown. **Edit in Page builder** loads all its sections for reordering.
 - **Page builder**: paste blocks (Ctrl/Cmd + V), reorder, duplicate, switch each between interactive and static, then **Copy page to Webflow**. Every paste gets new element and interaction ids. Pages are saved in the browser and can be downloaded and imported as JSON.
 - **Images**: paste the Webflow asset URL for each image so copied blocks point at your hosted files.
@@ -68,6 +69,7 @@ images/ + images.json Placeholder images and their registry
 Each template is plain files: edit `templates/<slug>/index.html` and `style.css`, and list blocks in `meta.json` (`key`, `selector`, `name`, `category`, `desc`, optional `ix`, `behaviors`, `static`, `nav`). Run `npm run library` and refresh.
 
 - A block appears in Blocks as soon as it is in `meta.json`. The `page` list in `meta.json` is the ordered set of block keys that make up the template's full page.
+- Motion is declared in `ix` in `meta.json` and pasted as native Webflow interactions: `hover`, `hover-zoom`, `click`, `scroll-into-view` and `marquee` (looping), with steps `opacity`, `move`, `scale`, `rotate`, `size` and `display`. Scripts in `engine/behaviors` and `nav.js` run only in the library preview and Copy HTML; they are not part of what is pasted into Webflow.
 - Previews are generated as `.htm` files on purpose: Vercel serves every `.html` file of a static export without its extension, so `.html` preview addresses return 404 there.
 - `ix` entries generate classic Webflow interactions: `hover`, `hover-zoom`, `click`, `scroll-into-view`.
 - `behaviors` adds scripts, for example `{"type": "marquee", "host": ".x_marquee", "track": ".x_track"}`. Accordion behaviour is added automatically to blocks with a `click` interaction.

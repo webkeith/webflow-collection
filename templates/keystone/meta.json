@@ -22,14 +22,115 @@
       "name": "Navbar: three dropdowns, calculator + apply buttons",
       "category": "Navbar",
       "desc": "Logo, Loans / team / resources dropdowns, contact link, secondary and primary buttons; drawer under 992px.",
-      "nav": true
+      "nav": true,
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "navbar4_dropdown-toggle",
+          "title": "Keystone / Navbar dropdown",
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar4_dropdown-list",
+              "value": "flex",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar4_chevron",
+              "value": 180,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar4_dropdown-list",
+              "value": "none",
+              "scope": "SIBLINGS"
+            },
+            {
+              "type": "rotate",
+              "target": "navbar4_chevron",
+              "value": 0,
+              "duration": 200,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Click opens the dropdown and turns the chevron; click again closes it."
+        },
+        {
+          "type": "click",
+          "trigger": "navbar4_menu-button",
+          "title": "Keystone / Navbar menu",
+          "media": [
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "first": [
+            {
+              "type": "display",
+              "target": "navbar4_menu",
+              "value": "block",
+              "scope": "ALL"
+            }
+          ],
+          "second": [
+            {
+              "type": "display",
+              "target": "navbar4_menu",
+              "value": "none",
+              "scope": "ALL"
+            }
+          ],
+          "note": "Tablet and below: the menu button opens and closes the menu."
+        }
+      ]
     },
     {
       "key": "header9",
       "selector": "section.section_header9",
       "name": "Header: full-bleed photo hero, centered",
       "category": "Hero Header",
-      "desc": "Background photo (swap for a Webflow Background Video), home mark, H1, intro and two large buttons; CSS rise-in on load."
+      "desc": "Background photo (swap for a Webflow Background Video), home mark, H1, intro and two large buttons; CSS rise-in on load.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_header9",
+          "offset": 0,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "header9_component",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "header9_component",
+              "y": 16
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "header9_component",
+              "value": 1,
+              "duration": 800,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "header9_component",
+              "y": 0,
+              "duration": 800,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Entrance on load: the hero content fades up as the section enters view. Content stays visible if the interaction is missing."
+        }
+      ]
     },
     {
       "key": "layout14",

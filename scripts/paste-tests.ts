@@ -12,6 +12,9 @@ const TEST_CSS = `
 .t-button { display: inline-block; padding: 0.5rem 1rem; background-color: #142238; color: #ffffff; text-decoration: none; }
 .t-image { width: 12rem; height: auto; }
 .t-icon { display: flex; width: 2rem; height: 2rem; }
+.t-reveal { display: none; padding-top: 1rem; }
+.t-marquee { overflow: hidden; padding: 1.5rem; background-color: #f3e4cb; color: #142238; }
+.t-track { display: flex; width: max-content; }
 @media screen and (max-width: 767px) { .t-box { background-color: #edf0ea; } }
 `;
 const TEST_IMG = '__LIBIMG:placeholder__';
@@ -37,5 +40,9 @@ export function buildTests(): PasteTest[] {
     t('t11', 'Classic interaction: scroll into view', '<div class="t-box"><p class="t-label">Test 11: fades up when scrolled into view</p></div>',
       { type: 'scroll-into-view', trigger: 't-box', initial: [{ type: 'opacity', target: 't-label', value: 0 }, { type: 'move', target: 't-label', y: 20 }], animate: [{ type: 'opacity', target: 't-label', value: 1, duration: 600, easing: 'outQuart' }, { type: 'move', target: 't-label', y: 0, duration: 600, easing: 'outQuart' }] }),
     t('t12', 'Combo classes: 2 and 3 classes, stacked utility', '<div class="t-box t-pad"><a href="#" class="t-button is-dark">Two classes</a> <a href="#" class="t-button is-dark is-large">Three classes</a></div>'),
+    t('t13', 'Classic interaction: click shows and hides a sibling (navbar menus and dropdowns)', '<div class="t-box"><a href="#" class="t-button">Test 13: click to show the panel</a><div class="t-reveal"><p>Shown by a Hide/Show action. Click the button again to hide it.</p></div></div>',
+      { type: 'click', trigger: 't-button', first: [{ type: 'display', target: 't-reveal', value: 'block', scope: 'SIBLINGS' }], second: [{ type: 'display', target: 't-reveal', value: 'none', scope: 'SIBLINGS' }] }),
+    t('t14', 'Classic interaction: looping move (marquees)', '<div class="t-marquee"><div class="t-track"><span class="t-label">Test 14: this row slides left and repeats.</span></div></div>',
+      { type: 'marquee', trigger: 't-marquee', track: 't-track', duration: 6000, distance: -100 }),
   ];
 }

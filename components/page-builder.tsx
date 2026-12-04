@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { ClipboardPasteIcon, CopyIcon } from 'lucide-react';
 import { PageHeader } from '@/components/app-shell';
 import { previewSrc } from '@/lib/library';
+import { PayloadPreview } from '@/components/payload-preview';
 import { ModeToggle, Preview } from '@/components/preview';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { clearPage, copyPage, downloadPage, importPage, pageAction, pasteClip } from '@/lib/actions';
+import { clearPage, copyPage, downloadPage, editPageText, importPage, pageAction, pasteClip } from '@/lib/actions';
 import { modeLabel, plural, reportText } from '@/lib/payload';
 import { setState, useStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -30,6 +31,7 @@ export function PageBuilder() {
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>In Blocks, open a block and press Ctrl/Cmd + C, or use <strong>Add to page</strong>.</li>
             <li>Here, press Ctrl/Cmd + V. The block lands after the selected one, or at the end.</li>
+            <li>Ctrl/Cmd + V also takes a component copied in Webflow format from another component library or from the Webflow Designer. Its elements, text, classes and styles are kept, and its text can be edited here.</li>
             <li>Reorder, duplicate or switch each block between interactive and static.</li>
             <li><strong>Copy page to Webflow</strong> and paste in the Designer.</li>
           </ol>
@@ -39,7 +41,7 @@ export function PageBuilder() {
       <div className="px-5 pb-16 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <p className="text-sm text-muted-foreground" aria-live="polite" data-clip-status>
-            {clip ? <>On the clipboard: <strong className="font-semibold text-foreground">{clip.name}</strong>{clip.tpl ? `, ${clip.tpl}` : ''}, {modeLabel(clip.mode)}</> : 'Nothing copied yet. Open a block and copy it.'}
+            {clip ? <>Last copied here: <strong className="font-semibold text-foreground">{clip.name}</strong>{clip.tpl ? `, ${clip.tpl}` : ''}, {modeLabel(clip.mode)}</> : 'Nothing copied yet. Open a block and copy it.'}
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Button onClick={pasteClip}><ClipboardPasteIcon />Paste block</Button>
@@ -82,7 +84,10 @@ export function PageBuilder() {
                 <div className="mt-4 rounded-xl bg-stage p-2">
                   {it.src
                     ? <Preview key={it.src + it.mode} src={previewSrc(it.src, it.mode)} title={`${it.name} preview`} />
-                    : <p className="px-4 py-6 text-sm text-muted-foreground">No preview: this block was pasted from outside the library.</p>}
+                    : <>
+                        <PayloadPreview key={it.uid} data={it.data} title={`${it.name} preview`} onText={(id, v) => editPageText(it.uid, id, v)} />
+                        <p className="px-2 pt-2 text-[0.8125rem] text-muted-foreground" data-edit-hint>Pasted from outside the library. Click any text to edit it; changes are saved and copied with the page.</p>
+                      </>}
                 </div>
               </article>
             );
@@ -92,6 +97,7 @@ export function PageBuilder() {
           <div className="mt-8 rounded-xl border border-dashed px-6 py-14 text-center" data-page-empty>
             <p className="font-medium">No blocks yet</p>
             <p className="mt-1 text-sm text-muted-foreground">Copy a block in <Link href="/" className="font-medium text-accent-foreground underline underline-offset-4">Blocks</Link>, then press Ctrl/Cmd + V here. Or start from a full <Link href="/templates" className="font-medium text-accent-foreground underline underline-offset-4">template</Link>.</p>
+            <p className="mt-1 text-sm text-muted-foreground">A component copied for Webflow from another library can be pasted here too.</p>
           </div>
         )}
       </div>

@@ -207,8 +207,9 @@ export class Template {
     this.embedOnlyClasses = this.findEmbedOnlyClasses();
     this.parse();
     this.routeUnusedCombos();
-    for (const b of this.meta.blocks ?? []) this.ixSpecs.set(b.key, b.ix ?? []);
+    for (const b of this.meta.blocks ?? []) this.ixSpecs.set(b.key, this.blockIx(b));
     this.applyIxOverrides();
+    this.pruneForIx();
   }
 
   resolve(v: string): string {
@@ -308,6 +309,50 @@ export class Template {
         }
       }
     }
+  }
+
+  /** A block's interactions: the "ix" list in meta.json plus one looping interaction per marquee, timed from the template's CSS animation. */
+  blockIx(b: BlockMeta): IxSpec[] {
+    const out = [...(b.ix ?? [])];
+    for (const bh of b.behaviors ?? []) {
+      if (bh.type !== 'marquee') continue;
+      const host = String(bh.host).replace(/^\./, ''), track = String(bh.track).replace(/^\./, '');
+      const anim = new RegExp(`\\.${track}\\s*\\{[^}]*animation:\\s*([\\w-]+)\\s+([\\d.]+)s`).exec(this.cssText);
+      const end = anim && new RegExp(`@keyframes\\s+${anim[1]}\\s*\\{[^@]*?to\\s*\\{[^}]*translateX\\((-?[\\d.]+)%\\)`).exec(this.cssText);
+      out.push({ type: 'marquee', trigger: host, track, duration: anim ? Math.round(parseFloat(anim[2]) * 1000) : 40000, distance: end ? parseFloat(end[1]) : -100,
+        note: 'Continuous loop while the page is open. It has no pause control; add one if the content needs it.' });
+    }
+    return out;
+  }
+
+  /** Motion that an interaction now drives must not also run from CSS: drop CSS animations, open-state rules and their keyframes for interaction targets. */
+  private pruneForIx() {
+    const targets = new Set<string>();
+    for (const specs of this.ixSpecs.values()) {
+      for (const spec of specs) {
+        if (spec.track) targets.add(spec.track);
+        for (const k of ['in', 'out', 'first', 'second', 'initial', 'animate'] as const) for (const step of spec[k] ?? []) targets.add(step.target);
+      }
+    }
+    const prune = (rule: string): string | null => {
+      const i = rule.indexOf(' { ');
+      const sel = rule.slice(0, i).replace(/^html:not\(\.w-mod-ix\)\s+/, '');
+      const classes = [...sel.matchAll(/\.([\w-]+)/g)].map((m) => m[1]).filter((c) => c !== 'is-open');
+      const subject = classes[classes.length - 1];
+      if (!subject || !targets.has(subject)) return rule;
+      if (sel.includes('.is-open') || sel.includes('[aria-expanded')) return null;
+      const decls = rule.slice(i + 3, rule.lastIndexOf('}')).split(';').map(pyStrip).filter(Boolean);
+      const kept = decls.filter((d) => !d.startsWith('animation'));
+      if (kept.length === decls.length) return rule;
+      return kept.length ? `${rule.slice(0, i)} { ${kept.join('; ')}; }` : null;
+    };
+    for (const b of ['main', 'medium', 'small', 'tiny'] as const) this.embed[b] = this.embed[b].map(prune).filter((r): r is string => r !== null);
+    this.embed.other = this.embed.other.map(([m, r]) => [m, prune(r)] as [string | null, string | null]).filter((x): x is [string | null, string] => x[1] !== null);
+    const rest = [...this.embed.main, ...this.embed.medium, ...this.embed.small, ...this.embed.tiny, ...this.embed.other.map((x) => x[1])].join(' ');
+    this.embed.raw = this.embed.raw.filter((kf) => {
+      const name = /@keyframes\s+([\w-]+)/.exec(kf)?.[1];
+      return !name || new RegExp(`animation(-name)?:\\s*[^;}]*\\b${name}\\b`).test(rest);
+    });
   }
 
   /** Interactions animate inline styles, so CSS transitions and hover rules on the same targets would fight them.
@@ -610,8 +655,8 @@ export class Builder {
   }
 }
 
-const EASINGS = new Set(['', 'ease', 'easeIn', 'easeOut', 'easeInOut', 'outQuad', 'outCubic', 'outQuart', 'outQuint', 'outExpo', 'inOutQuart', 'outBack']);
-const ACTION_TYPES: Record<string, string> = { opacity: 'STYLE_OPACITY', move: 'TRANSFORM_MOVE', scale: 'TRANSFORM_SCALE', rotate: 'TRANSFORM_ROTATE', size: 'STYLE_SIZE' };
+const EASINGS = new Set(['', 'ease', 'easeIn', 'easeOut', 'easeInOut', 'outQuad', 'outCubic', 'outQuart', 'outQuint', 'outExpo', 'inOutQuart', 'outBack', 'linear']);
+const ACTION_TYPES: Record<string, string> = { opacity: 'STYLE_OPACITY', move: 'TRANSFORM_MOVE', scale: 'TRANSFORM_SCALE', rotate: 'TRANSFORM_ROTATE', size: 'STYLE_SIZE', display: 'GENERAL_DISPLAY' };
 const UNSUPPORTED_TRIGGERS: Record<string, string> = {
   'page-load': 'Page triggers are not added to the site you paste into (Webflow help: Copy and paste between sites).',
   'page-scroll': 'Page triggers are not added to the site you paste into (Webflow help: Copy and paste between sites).',
@@ -639,7 +684,7 @@ export class IX {
   target(cls: string, scope = 'CHILDREN') {
     const [ids, chain] = this.b.chainIdsFor(cls);
     const t: Record<string, any> = { selector: '.' + chain.join('.'), selectorGuids: ids };
-    return scope === 'CHILDREN' ? { useEventTarget: 'CHILDREN', ...t } : t;
+    return scope === 'CHILDREN' || scope === 'SIBLINGS' ? { useEventTarget: scope, ...t } : t;
   }
 
   trigger(cls: string) {
@@ -657,6 +702,7 @@ export class IX {
       target: this.target(step.target, step.scope ?? 'CHILDREN') };
     const t = step.type;
     if (t === 'opacity') Object.assign(c, { value: step.value, unit: '' });
+    else if (t === 'display') Object.assign(c, { value: step.value, easing: '', duration: 0 });
     else if (t === 'scale') Object.assign(c, { xValue: step.value, yValue: step.value, locked: true });
     else if (t === 'rotate') Object.assign(c, { zValue: step.value, xUnit: 'DEG', yUnit: 'DEG', zUnit: 'deg' });
     else if (t === 'move') {
@@ -728,6 +774,15 @@ export class IX {
       const ev = this.event('SCROLL_INTO_VIEW', spec.trigger, a, media, cfg);
       ev.action.config.autoStopEventId = `e-${++this.nextEvent}`;
       return `Scroll into view of .${spec.trigger}`;
+    }
+    if (kind === 'marquee') {
+      // A looping scroll-into-view animation: snap the track to 0, then move it one full length at constant speed, and repeat.
+      const move = (x: number, duration: number): IxStep => ({ type: 'move', target: spec.track!, x, unit: '%', duration, easing: duration ? 'linear' : '' });
+      const a = this.actionList(`${title}: marquee loop`, [[move(0, 0)], [move(spec.distance ?? -100, spec.duration ?? 40000)]]);
+      const cfg = { loop: true, playInReverse: false, scrollOffsetValue: 0, scrollOffsetUnit: '%', delay: null, direction: null, effectIn: null };
+      const ev = this.event('SCROLL_INTO_VIEW', spec.trigger, a, media, cfg);
+      ev.action.config.autoStopEventId = `e-${++this.nextEvent}`;
+      return `Scroll into view of .${spec.trigger}, looping`;
     }
     throw new Error(`unknown interaction type ${kind}`);
   }
@@ -829,9 +884,10 @@ function makeStatic(tpl: Template, block: BlockMeta, el: Element): Element {
   const extra = [...(cfg.css ?? [])];
   const remove = new Set(cfg.remove ?? []);
   const attached = (e: AnyNode) => { for (let p: AnyNode | null = e; p; p = p.parent as AnyNode | null) if (p === el) return true; return false; };
-  for (const spec of block.ix ?? []) {
+  for (const spec of block.nav ? [] : block.ix ?? []) {
     if (spec.type !== 'click') continue;
     const panels = new Set((spec.first ?? []).filter((s) => s.type === 'size').map((s) => s.target));
+    if (!panels.size) continue;
     for (const s of spec.first ?? []) if (!panels.has(s.target)) remove.add(s.target);
   }
   if (block.nav) {
@@ -888,14 +944,14 @@ export function buildBlock(tpl: Template, block: BlockMeta): BuiltBlock {
   if (!src.length) throw new Error(`${tpl.meta.slug}: selector not found ${block.selector}`);
   const holder = $('<div></div>');
   const el = src.clone().appendTo(holder).get(0) as Element;
-  for (const [name, cfg] of blockBehaviors(block)) $(el).append(behaviorEmbed(tpl, name, cfg));
-  const html = $.html(el);
+  // The Webflow payload is converted before the preview scripts are added: its motion comes from native interactions only.
   const b = new Builder(tpl);
   const rid = b.conv(el)!;
-  if (block.nav && tpl.navScript) b.byId(rid).children!.push(b.embed(tpl.navScript, []));
   const data = b.payload([rid]);
+  for (const [name, cfg] of blockBehaviors(block)) $(el).append(behaviorEmbed(tpl, name, cfg));
+  const html = $.html(el);
   const ixDocs: [string, string, string][] = [], unsupported: string[] = [];
-  const specs = block.ix ?? [];
+  const specs = tpl.blockIx(block);
   if (specs.length) {
     const x = new IX(b, `${tpl.meta.slug}-${block.key}`);
     specs.forEach((spec, i) => {

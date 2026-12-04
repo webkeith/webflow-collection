@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { blockById, library, templateBySlug } from './library';
 import { adaptForWebflow, detectMode, instantiate, mergeItems, modeLabel, plural, usedIds, uuid } from './payload';
 import { fullModeOf, getState, loadBlock, modeOf, peekBlock, setState, type Clip } from './store';
+import { payloadHtml, payloadName, readWebflowClip } from './render';
 import type { BlockData, Mode, PageItem } from './types';
 
 let inCopy = false;
@@ -100,7 +101,7 @@ function savePage(page: PageItem[], extra: Partial<ReturnType<typeof getState>> 
 export function pasteInto(text: string, src: string | null, name: string, tpl: string, mode?: Mode, atEnd = false): boolean {
   const s = getState();
   let made;
-  try { made = instantiate(text, usedIds(s.page)); } catch { toast.error('Nothing to paste: the clipboard does not hold a block.'); return false; }
+  try { made = instantiate(text, usedIds(s.page)); } catch { toast.error('Nothing to paste: the clipboard does not hold a block or a Webflow component.'); return false; }
   const item: PageItem = { uid: uuid(), src: src && blockById.has(src) ? src : null, name: name || 'Pasted block', tpl: tpl || '', mode: mode ?? detectMode(text), data: made.data, report: made.report };
   const at = atEnd ? -1 : s.page.findIndex((it) => it.uid === s.pageSel);
   const page = [...s.page];
@@ -110,6 +111,30 @@ export function pasteInto(text: string, src: string | null, name: string, tpl: s
   toast.success(`Pasted at position ${pos}` + (made.report.skipped.length ? `. ${plural(made.report.skipped.length, 'interaction part')} skipped.` : '.'));
   return true;
 }
+/**
+ * Pastes a Webflow component that was copied outside this library (another component library, or the Webflow Designer).
+ * Returns false with a message when the clipboard holds nothing usable.
+ */
+export function pasteExternal(dt: DataTransfer | null, atEnd = false): boolean {
+  const read = readWebflowClip(dt);
+  if (!read.ok) { toast.error(read.message); return false; }
+  let name = 'Pasted component', widgets: string[] = [];
+  try { const d = JSON.parse(read.text); name = payloadName(d); widgets = payloadHtml(d).widgets; } catch {}
+  if (!pasteInto(read.text, null, name, 'Pasted', 'interactive', atEnd)) return false;
+  if (widgets.length) toast.message(`This component uses Webflow ${widgets.join(', ').toLowerCase()} elements. They are drawn here without their behaviour, and paste into Webflow unchanged.`);
+  return true;
+}
+
+/** Saves an in-place text edit made in a pasted component's preview. */
+export function editPageText(uid: string, nodeId: string, value: string) {
+  const page = getState().page.map((it) => {
+    if (it.uid !== uid) return it;
+    const nodes = it.data.payload.nodes.map((n) => (n._id === nodeId && n.text ? { ...n, v: value } : n));
+    return { ...it, data: { ...it.data, payload: { ...it.data.payload, nodes } } };
+  });
+  if (!setState({ page, pageNotes: [] })) toast.error('The page is too large to save in this browser. Use Download page to keep it.');
+}
+
 export function pasteClip() {
   const { clip } = getState();
   if (!clip) { toast.message('Nothing copied yet. Open a block and copy it first.'); return; }
