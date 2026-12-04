@@ -8,7 +8,7 @@ import { fullSrc, previewSrc } from '@/lib/library';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { addToPage, copyBlock, copyFullPage, copyHtml, downloadJson, openFullInPage, preloadFull, setFullMode, setMode } from '@/lib/actions';
+import { addToPage, copyBlock, copyFullIx3, copyFullPage, copyHtml, downloadJson, openFullInPage, preloadFull, setFullMode, setMode } from '@/lib/actions';
 import { blockById, templateBySlug } from '@/lib/library';
 import { plural } from '@/lib/payload';
 import { fullModeOf, loadBlock, modeOf, setState, useStore } from '@/lib/store';
@@ -82,6 +82,7 @@ export function TemplateView({ slug }: { slug: string }) {
               <>
                 <Button variant="link" onClick={() => copyBlock(tpl.globalId)}>Copy Global styles</Button>
                 <Button variant="link" onClick={() => openFullInPage(slug).then(() => router.push('/page-builder'))}>Edit in Page builder</Button>
+                <Button variant="link" onClick={() => copyFullIx3(slug)}>Copy GSAP interactions</Button>
                 <Button onClick={() => copyFullPage(slug)} disabled={!ready}><CopyIcon />{ready ? 'Copy full page' : 'Loading sections…'}</Button>
               </>
             )}

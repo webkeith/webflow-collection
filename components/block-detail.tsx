@@ -6,7 +6,7 @@ import { ModeToggle, Preview, ViewportToggle, type Viewport } from '@/components
 import { previewSrc } from '@/lib/library';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { addToPage, copyBlock, copyHtml, downloadJson, setMode } from '@/lib/actions';
+import { addToPage, copyBlock, copyBlockForIx3, copyHtml, copyIx3, downloadJson, setMode } from '@/lib/actions';
 import { plural } from '@/lib/payload';
 import { loadBlock, modeOf, setState, useStore } from '@/lib/store';
 import type { BlockInfo } from '@/lib/types';
@@ -62,6 +62,17 @@ export function BlockDetail({ block, list, onShow }: { block: BlockInfo | null; 
                 </ul>
               )}
               {block.unsupported.map((u) => <p key={u} className="mt-2 text-sm text-destructive">Not generated: {u}</p>)}
+              {block.ix3 > 0 && (
+                <div className="mt-5 rounded-lg border bg-card p-4" data-ix3>
+                  <h3 className="text-sm font-semibold">Webflow Interactions with GSAP</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">Webflow&rsquo;s newer interactions live on the site, not in a paste. Paste the block without classic interactions, then give the definitions to an AI agent connected to the Webflow MCP. {plural(block.ix3, 'interaction')} for this block.</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" onClick={() => copyBlockForIx3(block.id)}>1. Copy block without classic</Button>
+                    <Button variant="outline" size="sm" onClick={() => copyIx3(block.id)}>2. Copy interaction definitions</Button>
+                  </div>
+                  {block.ix3Skipped.map((s) => <p key={s} className="mt-2 text-sm text-muted-foreground">Stays classic: {s}</p>)}
+                </div>
+              )}
               <p className="mt-3 flex flex-wrap gap-1.5">{block.classes.map((c) => <code key={c} className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{c}</code>)}</p>
             </div>
           </div>

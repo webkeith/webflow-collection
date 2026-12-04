@@ -54,6 +54,7 @@ function includes(meta: BlockMeta, r: BuiltBlock): string {
 }
 
 const templates: TemplateInfo[] = [], blocks: BlockInfo[] = [];
+let ix3Total = 0;
 for (const slug of TEMPLATE_ORDER) {
   const tpl = new Template({ folder: path.join(ROOT, 'templates', slug), registry });
   write(`preview/${slug}.css`, tpl.cssText);
@@ -63,19 +64,20 @@ for (const slug of TEMPLATE_ORDER) {
   blocks.push({ id: globalId, slug, tplName: tpl.meta.name, key: 'global', name: 'Global styles + page structure', category: 'Global',
     desc: `Paste first, once per project. page-wrapper > global-styles embed (fonts: ${tpl.meta.font_names ?? ''}, custom CSS Webflow can't style natively) + main-wrapper.`,
     nav: false, global: true, nodes: g.payload.nodes.length, styles: g.payload.styles.length, triggers: 0,
-    classes: g.payload.styles.filter((s) => !s.comb).map((s) => s.name).sort(), ixDocs: [], unsupported: [], includes: '' });
+    classes: g.payload.styles.filter((s) => !s.comb).map((s) => s.name).sort(), ixDocs: [], unsupported: [], includes: '', ix3: 0, ix3Skipped: [] });
   const ids: string[] = [];
   const built = new Map<string, { meta: BlockMeta; html: string; htmlStatic: string }>();
   for (const meta of tpl.meta.blocks) {
     const r = buildBlock(tpl, meta);
     const id = `${slug}-${meta.key}`;
-    write(`data/blocks/${id}.json`, JSON.stringify({ json: r.json, jsonStatic: r.jsonStatic, html: r.html, htmlStatic: r.htmlStatic }));
+    write(`data/blocks/${id}.json`, JSON.stringify({ json: r.json, jsonStatic: r.jsonStatic, html: r.html, htmlStatic: r.htmlStatic, ix3: r.ix3 }));
+    ix3Total += r.ix3.definitions.length;
     write(`preview/${id}.htm`, previewDoc(tpl, r.html, !!meta.nav, !!meta.nav));
     write(`preview/${id}.static.htm`, previewDoc(tpl, r.htmlStatic, false, false));
     const p = r.json.payload;
     blocks.push({ id, slug, tplName: tpl.meta.name, key: meta.key, name: meta.name, category: meta.category, desc: meta.desc ?? '', nav: !!meta.nav, global: false,
       nodes: p.nodes.length, styles: p.styles.length, triggers: p.ix2.events.length, classes: [...new Set(p.styles.filter((s) => !s.comb).map((s) => s.name))].sort(),
-      ixDocs: r.ixDocs, unsupported: r.ixUnsupported, includes: includes(meta, r) });
+      ixDocs: r.ixDocs, unsupported: r.ixUnsupported, includes: includes(meta, r), ix3: r.ix3.definitions.length, ix3Skipped: r.ix3.skipped });
     ids.push(id);
     built.set(meta.key, { meta, html: r.html, htmlStatic: r.htmlStatic });
   }

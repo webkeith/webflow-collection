@@ -1,3 +1,4 @@
+import { ix3For, lintIx3, type Ix3Result } from './ix3';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -936,7 +937,7 @@ function makeStatic(tpl: Template, block: BlockMeta, el: Element): Element {
   return el;
 }
 
-export interface BuiltBlock { html: string; json: WfPayload; htmlStatic: string; jsonStatic: WfPayload; ixDocs: [string, string, string][]; ixUnsupported: string[] }
+export interface BuiltBlock { html: string; json: WfPayload; htmlStatic: string; jsonStatic: WfPayload; ixDocs: [string, string, string][]; ixUnsupported: string[]; ix3: Ix3Result }
 
 export function buildBlock(tpl: Template, block: BlockMeta): BuiltBlock {
   const $ = tpl.$;
@@ -967,7 +968,12 @@ export function buildBlock(tpl: Template, block: BlockMeta): BuiltBlock {
   const still = makeStatic(tpl, block, src.clone().appendTo($('<div></div>')).get(0) as Element);
   const sb = new Builder(tpl);
   const jsonStatic = sb.payload([sb.conv(still)!]);
-  return { html, json: data, htmlStatic: $.html(still), jsonStatic, ixDocs, ixUnsupported: unsupported };
+  const ix3 = ix3For(tpl.meta.name, block, specs);
+  for (const d of ix3.definitions) {
+    const errs = lintIx3(d);
+    if (errs.length) throw new Error(`${tpl.meta.slug}-${block.key} ix3 "${d.name}" invalid: ${errs.slice(0, 5).join('; ')}`);
+  }
+  return { html, json: data, htmlStatic: $.html(still), jsonStatic, ixDocs, ixUnsupported: unsupported, ix3 };
 }
 
 export function buildGlobal(tpl: Template): WfPayload {

@@ -60,6 +60,47 @@ export function copyBlock(id: string) {
   });
 }
 
+/** The request an agent with the Webflow MCP sends to data_interactions_tool to create these interactions on a site. */
+function ix3Request(defs: NonNullable<BlockData['ix3']>['definitions'], what: string): string {
+  const call = { tool: 'data_interactions_tool', siteId: 'YOUR_SITE_ID', pageId: 'YOUR_PAGE_ID', actions: defs.map((d) => ({ label: d.name, create_interaction: d })) };
+  return `Create these Webflow interactions (IX3) for ${what} with the Webflow MCP data_interactions_tool. Replace siteId and pageId with the site and page the block was pasted into. `
+    + `Targets are class names, so the block must already be pasted on that site, without classic interactions. Afterwards open Preview and confirm each one plays.\n\n${JSON.stringify(call, null, 2)}\n`;
+}
+const withoutClassic = (data: BlockData) => JSON.stringify({ ...data.json, payload: { ...data.json.payload, ix2: { interactions: [], events: [], actionLists: [] } } });
+
+/** Copies the interactive block with its classic interactions removed, for use with the IX3 definitions. */
+export function copyBlockForIx3(id: string) {
+  const info = blockById.get(id)!;
+  return withData(() => loadBlock(id), peekBlock(id), (data) => {
+    const raw = withoutClassic(data);
+    if (!writeClipboard('application/json', forWebflow(raw))) return false;
+    setClip(raw, id, info.name, info.tplName, 'interactive');
+    toast.success('Copied without classic interactions. Paste in the Webflow Designer, then apply the interaction definitions.');
+    return true;
+  });
+}
+export function copyIx3(id: string) {
+  const info = blockById.get(id)!;
+  return withData(() => loadBlock(id), peekBlock(id), (data) => {
+    const defs = data.ix3?.definitions ?? [];
+    if (!defs.length) { toast.message('This block has no interactions to create.'); return true; }
+    if (!writeClipboard('text/plain', ix3Request(defs, `${info.tplName} / ${info.name}`))) return false;
+    toast.success(`Copied ${plural(defs.length, 'interaction definition')} for the Webflow MCP. Paste it to your AI agent.`);
+    return true;
+  });
+}
+/** The same two copies for a whole template page. */
+export function copyFullIx3(slug: string) {
+  const tpl = templateBySlug.get(slug)!;
+  return withData(() => preloadFull(slug), fullReady(slug) ? tpl.pageIds.map((id) => peekBlock(id)!) : undefined, (all) => {
+    const defs = all.flatMap((d) => d.ix3?.definitions ?? []);
+    if (!defs.length) { toast.message('This template has no interactions to create.'); return true; }
+    if (!writeClipboard('text/plain', ix3Request(defs, `the ${tpl.name} page`))) return false;
+    toast.success(`Copied ${plural(defs.length, 'interaction definition')} for the Webflow MCP.`);
+    return true;
+  });
+}
+
 export function copyHtml(id: string) {
   const mode = modeOf(getState(), id);
   return withData(() => loadBlock(id), peekBlock(id), (data) => {

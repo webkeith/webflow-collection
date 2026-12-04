@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.4.0 (2026-12-04)
+- **Webflow Interactions with GSAP (IX3).** Every block that animates now also has interaction definitions for the Webflow MCP `data_interactions_tool`, built to Webflow's authoring guide: 69 definitions across 54 blocks (hover, click toggles, scroll reveals).
+  - Block preview: **1. Copy block without classic** and **2. Copy interaction definitions**. Template page: **Copy GSAP interactions**.
+  - Targets are class names scoped to the trigger, so the definitions work on any site the block is pasted into.
+  - The build checks every definition against the guide's rules.
+  - The five marquees stay classic: the guide documents no repeat setting for a timeline.
+- Classic interactions in **Copy to Webflow** are unchanged. See `WEBFLOW_MCP_INTERACTIONS.md`.
+
 ## v2.3.0 (2026-12-04)
 - **Paste from clipboard.** Ctrl/Cmd + V now accepts a component copied in Webflow format outside this library (another component library, or the Webflow Designer). It reads the `application/json` clipboard type, or the same JSON carried as plain text.
   - In the Page builder it lands after the selected block, or at the end. On any other screen it is added to the end of the page, with a link to the Page builder.
